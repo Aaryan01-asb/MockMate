@@ -109,23 +109,31 @@ export async function deleteSession(sessionId) {
 }
 
 export async function analyzeResumeAts({ file, resumeText, targetRole }) {
-  if (file) {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (targetRole) formData.append('targetRole', targetRole);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 90000);
+  try {
+    if (file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      if (targetRole) formData.append('targetRole', targetRole);
+      const res = await authFetch(`${API_URL}/api/resume/ats-analyze`, {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal,
+      });
+      return parseResponse(res);
+    }
+
     const res = await authFetch(`${API_URL}/api/resume/ats-analyze`, {
       method: 'POST',
-      body: formData,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resumeText, targetRole }),
+      signal: controller.signal,
     });
     return parseResponse(res);
+  } finally {
+    clearTimeout(timer);
   }
-
-  const res = await authFetch(`${API_URL}/api/resume/ats-analyze`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ resumeText, targetRole }),
-  });
-  return parseResponse(res);
 }
 
 export async function improveResume({

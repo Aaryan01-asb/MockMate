@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const TIMEOUT_MS = 20000;
+const TIMEOUT_MS = 60000;
 
 function getClient() {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -38,9 +38,15 @@ async function callWithRetry(fn, timeoutMs = TIMEOUT_MS) {
 /**
  * Call Gemini with JSON output mode (temperature 0.4 by default).
  */
-async function generateJson({ systemInstruction, userPrompt, temperature = 0.4, timeoutMs = TIMEOUT_MS }) {
+async function generateJson({
+  systemInstruction,
+  userPrompt,
+  temperature = 0.4,
+  timeoutMs = TIMEOUT_MS,
+  model: modelOverride,
+}) {
   const ai = getClient();
-  const model = getModelName();
+  const model = modelOverride || getModelName();
 
   return callWithRetry(async () => {
     const response = await ai.models.generateContent({

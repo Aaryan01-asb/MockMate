@@ -83,7 +83,8 @@ router.post('/ats-analyze', optionalAuth, upload.single('file'), async (req, res
       systemInstruction,
       userPrompt,
       temperature: 0.4,
-      timeoutMs: 35000,
+      timeoutMs: 90000,
+      model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
     });
 
     const result = parseAtsResponse(raw);
@@ -160,7 +161,7 @@ router.post('/improve', optionalAuth, upload.single('file'), async (req, res, ne
       systemInstruction,
       userPrompt,
       temperature: 0.4,
-      timeoutMs: 30000,
+      timeoutMs: 60000,
     });
 
     const improveResult = parseImproveResponse(raw);

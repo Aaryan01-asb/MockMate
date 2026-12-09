@@ -33,13 +33,14 @@ Return a single JSON object with this exact structure:
       "category": "<one of: 'Technical' | 'Project Deep-Dive' | 'Behavioral' | 'System/Problem Solving'>",
       "difficulty": "<one of: 'Easy' | 'Medium' | 'Hard'>",
       "question": "<tailored interview question referencing specific skills, projects, or experience from the resume>",
-      "focusHint": "<1-2 sentences on what interviewers look for in a strong answer>"
+      "focusHint": "<1 short sentence on what interviewers look for>"
     }
   ]
 }
 
 Rules:
 - "questions" MUST contain EXACTLY 20 distinct questions (id 1 through 20).
+- Keep each "question" under 25 words and each "focusHint" to 1 short sentence so the response is concise.
 - Distribute questions across all 4 categories ("Technical", "Project Deep-Dive", "Behavioral", "System/Problem Solving"), roughly 5 per category.
 - Reference concrete technologies, projects, metrics, or roles found in the resume whenever possible.
 - Keep "strengths" to 4-5 items, "improvements" to 4-5 items, and "missingKeywords" to 6-10 items.`;
