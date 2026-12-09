@@ -490,8 +490,8 @@ export default function Meeting() {
   // Full-screen loader or retry error when interview has ended
   if (engineState === 'ENDED') {
     return (
-      <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-2xl bg-neutral-900 border border-neutral-800 p-8 text-center">
+      <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex items-center justify-center px-4">
+        <div className="max-w-md w-full rounded-2xl bg-[#111827] border border-white/[0.08] p-8 text-center">
           {saveError ? (
             <>
               <AlertCircle className="w-10 h-10 text-rose-400 mx-auto mb-3" />
@@ -522,9 +522,9 @@ export default function Meeting() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white flex flex-col">
+    <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex flex-col">
       {/* Top bar */}
-      <header className="border-b border-neutral-800/80 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <header className="border-b border-white/10 bg-[#0D121F]/90 backdrop-blur-md px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
           <h1 className="text-sm sm:text-base font-semibold truncate">

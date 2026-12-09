@@ -1,9 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   AlertCircle,
-  ArrowLeft,
-  ArrowRight,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -31,23 +28,23 @@ const CATEGORIES = [
 ];
 
 const DIFFICULTY_STYLES = {
-  Easy: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Medium: 'bg-amber-50 text-amber-700 border-amber-200',
-  Hard: 'bg-rose-50 text-rose-700 border-rose-200',
+  Easy: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30',
+  Medium: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  Hard: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
 };
 
 function getVerdictStyle(score) {
-  if (score >= 80) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-  if (score >= 60) return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-  if (score >= 40) return 'bg-amber-50 text-amber-700 border-amber-200';
-  return 'bg-rose-50 text-rose-700 border-rose-200';
+  if (score >= 80) return 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30';
+  if (score >= 60) return 'bg-[#5B5BF6]/15 text-[#A5B4FC] border-[#5B5BF6]/30';
+  if (score >= 40) return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+  return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
 }
 
 function getScoreStroke(score) {
-  if (score >= 80) return '#059669';
-  if (score >= 60) return '#4f46e5';
-  if (score >= 40) return '#d97706';
-  return '#e11d48';
+  if (score >= 80) return '#10B981';
+  if (score >= 60) return '#5B5BF6';
+  if (score >= 40) return '#F59E0B';
+  return '#F43F5E';
 }
 
 export default function ResumeATS() {
@@ -186,33 +183,31 @@ export default function ResumeATS() {
   const offset = circumference - (atsScore / 100) * circumference;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB]">
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Input Form Card */}
         <form
           onSubmit={handleAnalyze}
-          className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"
+          className="bg-[#111827] rounded-2xl border border-white/[0.08] shadow-xl shadow-black/20 p-6 sm:p-8 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900">
-                Resume ATS Check & 20 Tailored Questions
-              </h1>
-              <p className="text-sm text-slate-600 mt-1">
-                Get an instant ATS readiness score, missing keywords, and 20 interview questions built directly from your resume.
-              </p>
-            </div>
+          <div>
+            <h1 className="text-2xl font-bold text-[#F9FAFB]">
+              Resume ATS Check & 20 Tailored Questions
+            </h1>
+            <p className="text-sm text-[#9CA3AF] mt-1">
+              Get an instant ATS readiness score, missing keywords, and 20 interview questions built directly from your resume.
+            </p>
           </div>
 
           {/* Resume Input */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-slate-800">
-                Your Resume <span className="text-rose-500">*</span>
+              <label className="block text-sm font-medium text-[#F9FAFB]">
+                Your Resume <span className="text-rose-400">*</span>
               </label>
-              <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+              <div className="inline-flex rounded-lg bg-[#0D1321] border border-white/10 p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -221,8 +216,8 @@ export default function ResumeATS() {
                   }}
                   className={`px-3 py-1 rounded-md font-medium transition-colors ${
                     mode === 'upload'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#5B5BF6] text-white'
+                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   Upload PDF
@@ -235,8 +230,8 @@ export default function ResumeATS() {
                   }}
                   className={`px-3 py-1 rounded-md font-medium transition-colors ${
                     mode === 'paste'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#5B5BF6] text-white'
+                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   Paste resume text
@@ -246,14 +241,14 @@ export default function ResumeATS() {
 
             {mode === 'upload' ? (
               selectedFile ? (
-                <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 flex items-center justify-between gap-4">
+                <div className="rounded-xl border border-white/10 bg-[#0D1321] p-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <FileText className="w-5 h-5 text-indigo-600 shrink-0" />
+                    <FileText className="w-5 h-5 text-[#A5B4FC] shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900 truncate">
+                      <p className="text-sm font-medium text-[#F9FAFB] truncate">
                         {selectedFile.name}
                       </p>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-[#10B981]">
                         {(selectedFile.size / 1024).toFixed(1)} KB · Ready to analyze
                       </p>
                     </div>
@@ -265,7 +260,7 @@ export default function ResumeATS() {
                       setSelectedFile(null);
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Remove
@@ -290,8 +285,8 @@ export default function ResumeATS() {
                   }}
                   className={`rounded-xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
                     isDragging
-                      ? 'border-indigo-500 bg-indigo-50/70'
-                      : 'border-slate-300 hover:border-indigo-400 hover:bg-slate-50'
+                      ? 'border-[#5B5BF6] bg-[#5B5BF6]/10'
+                      : 'border-white/15 bg-[#0D1321] hover:border-[#5B5BF6]/60'
                   }`}
                 >
                   <input
@@ -302,14 +297,14 @@ export default function ResumeATS() {
                     onChange={(e) => handleSelectFile(e.target.files?.[0])}
                   />
                   <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-[#5B5BF6]/15 text-[#A5B4FC] flex items-center justify-center">
                       <UploadCloud className="w-6 h-6" />
                     </div>
-                    <p className="text-sm font-medium text-slate-800">
+                    <p className="text-sm font-medium text-[#F9FAFB]">
                       Drag and drop your PDF here, or{' '}
-                      <span className="text-indigo-600 underline">browse</span>
+                      <span className="text-[#A5B4FC] underline">browse</span>
                     </p>
-                    <p className="text-xs text-slate-500">PDF only · Max 5 MB</p>
+                    <p className="text-xs text-[#6B7280]">PDF only · Max 5 MB</p>
                   </div>
                 </div>
               )
@@ -319,7 +314,7 @@ export default function ResumeATS() {
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
                 placeholder="Paste your resume text here..."
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
               />
             )}
           </div>
@@ -328,9 +323,9 @@ export default function ResumeATS() {
           <div>
             <label
               htmlFor="target-role-input"
-              className="block text-sm font-medium text-slate-800 mb-1.5"
+              className="block text-sm font-medium text-[#F9FAFB] mb-1.5"
             >
-              Target Role <span className="text-slate-400 font-normal">(optional)</span>
+              Target Role <span className="text-[#6B7280] font-normal">(optional)</span>
             </label>
             <input
               id="target-role-input"
@@ -338,12 +333,12 @@ export default function ResumeATS() {
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. Software Engineer, Frontend Developer, Data Analyst"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
             />
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-start gap-2.5 text-sm text-rose-700">
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 flex items-start gap-2.5 text-sm text-rose-300">
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -353,7 +348,7 @@ export default function ResumeATS() {
             <button
               type="submit"
               disabled={!canAnalyze}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5BF6] to-[#4F46E5] hover:from-[#6366F1] hover:to-[#5B5BF6] text-white font-semibold text-sm shadow-lg shadow-[#5B5BF6]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {loading ? (
                 <>
@@ -372,12 +367,12 @@ export default function ResumeATS() {
 
         {/* Loading Skeleton */}
         {loading && (
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center space-y-3">
-            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
-            <p className="text-sm font-medium text-slate-800">
+          <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-8 text-center space-y-3">
+            <Loader2 className="w-8 h-8 text-[#5B5BF6] animate-spin mx-auto" />
+            <p className="text-sm font-medium text-[#F9FAFB]">
               Scanning keywords, scoring ATS compatibility, and crafting 20 tailored questions...
             </p>
-            <p className="text-xs text-slate-500">This usually takes 5–15 seconds.</p>
+            <p className="text-xs text-[#6B7280]">This usually takes 5–20 seconds.</p>
           </div>
         )}
 
@@ -385,7 +380,7 @@ export default function ResumeATS() {
         {result && !loading && (
           <div className="space-y-6">
             {/* ATS Score Gauge & Summary */}
-            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+            <section className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
               <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">
                 <svg className="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
                   <circle
@@ -393,7 +388,7 @@ export default function ResumeATS() {
                     cy="60"
                     r={radius}
                     fill="none"
-                    stroke="#e2e8f0"
+                    stroke="rgba(255,255,255,0.08)"
                     strokeWidth="10"
                   />
                   <circle
@@ -409,14 +404,14 @@ export default function ResumeATS() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-3xl font-bold text-slate-900">{atsScore}</span>
-                  <span className="text-xs text-slate-500">/ 100</span>
+                  <span className="text-3xl font-bold text-[#F9FAFB]">{atsScore}</span>
+                  <span className="text-xs text-[#6B7280]">/ 100</span>
                 </div>
               </div>
 
               <div className="flex-1 text-center sm:text-left space-y-2">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
                     ATS Readiness Score
                   </span>
                   <span
@@ -427,44 +422,44 @@ export default function ResumeATS() {
                     {result.verdict}
                   </span>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">{result.summary}</p>
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">{result.summary}</p>
               </div>
             </section>
 
             {/* 3 Cards: Strengths, Improvements, Missing Keywords */}
             <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-                <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
+              <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-[#10B981] font-semibold text-sm">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <h2>Strengths</h2>
                 </div>
                 <ul className="space-y-2">
                   {(result.strengths || []).map((item, idx) => (
-                    <li key={idx} className="text-xs text-slate-700 leading-relaxed flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                    <li key={idx} className="text-xs text-[#9CA3AF] leading-relaxed flex gap-2">
+                      <span className="text-[#10B981] font-bold">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-                <div className="flex items-center gap-2 text-indigo-700 font-semibold text-sm">
+              <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-[#A5B4FC] font-semibold text-sm">
                   <Wrench className="w-4 h-4 shrink-0" />
                   <h2>Actionable Improvements</h2>
                 </div>
                 <ul className="space-y-2">
                   {(result.improvements || []).map((item, idx) => (
-                    <li key={idx} className="text-xs text-slate-700 leading-relaxed flex gap-2">
-                      <span className="text-indigo-600 font-bold">•</span>
+                    <li key={idx} className="text-xs text-[#9CA3AF] leading-relaxed flex gap-2">
+                      <span className="text-[#5B5BF6] font-bold">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-                <div className="flex items-center gap-2 text-amber-700 font-semibold text-sm">
+              <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
                   <Tag className="w-4 h-4 shrink-0" />
                   <h2>Missing Keywords</h2>
                 </div>
@@ -472,7 +467,7 @@ export default function ResumeATS() {
                   {(result.missingKeywords || []).map((kw, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200"
+                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20"
                     >
                       {kw}
                     </span>
@@ -482,11 +477,11 @@ export default function ResumeATS() {
             </section>
 
             {/* Improve My Resume with AI */}
-            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <section className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">AI Resume Rewriter</h2>
-                  <p className="text-xs text-slate-500">
+                  <h2 className="text-lg font-bold text-[#F9FAFB]">AI Resume Rewriter</h2>
+                  <p className="text-xs text-[#9CA3AF]">
                     Rewrite weak bullets into measurable, ATS-friendly statements tailored to your target role.
                   </p>
                 </div>
@@ -494,7 +489,7 @@ export default function ResumeATS() {
                   type="button"
                   disabled={improving}
                   onClick={handleImproveResume}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50 self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-xs sm:text-sm font-semibold disabled:opacity-50 self-start sm:self-auto"
                 >
                   {improving ? (
                     <>
@@ -511,20 +506,20 @@ export default function ResumeATS() {
               </div>
 
               {improveError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-start gap-2 text-xs text-rose-700">
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 flex items-start gap-2 text-xs text-rose-300">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{improveError}</span>
                 </div>
               )}
 
               {improveResult && (
-                <div className="space-y-4 pt-2 border-t border-slate-200">
+                <div className="space-y-4 pt-4 border-t border-white/10">
                   {improveResult.headlineSummary && (
-                    <div className="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-1">
+                    <div className="rounded-xl bg-[#5B5BF6]/10 border border-[#5B5BF6]/25 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#A5B4FC] mb-1">
                         Suggested Summary
                       </p>
-                      <p className="text-sm text-slate-800 leading-relaxed">
+                      <p className="text-sm text-[#F9FAFB] leading-relaxed">
                         {improveResult.headlineSummary}
                       </p>
                     </div>
@@ -534,18 +529,18 @@ export default function ResumeATS() {
                     {(improveResult.rewrittenBullets || []).map((b, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"
+                        className="rounded-xl border border-white/10 bg-[#0D1321] p-4 space-y-2"
                       >
                         {b.original && (
-                          <p className="text-xs text-slate-500">
-                            <strong className="text-slate-700">Original:</strong> {b.original}
+                          <p className="text-xs text-[#9CA3AF]">
+                            <strong className="text-[#F9FAFB]">Original:</strong> {b.original}
                           </p>
                         )}
-                        <p className="text-sm text-slate-900 font-medium">
-                          <strong className="text-emerald-700">Improved:</strong> {b.improved}
+                        <p className="text-sm text-[#F9FAFB] font-medium">
+                          <strong className="text-[#10B981]">Improved:</strong> {b.improved}
                         </p>
                         {b.impactNote && (
-                          <p className="text-xs text-indigo-600">{b.impactNote}</p>
+                          <p className="text-xs text-[#A5B4FC]">{b.impactNote}</p>
                         )}
                       </div>
                     ))}
@@ -555,24 +550,24 @@ export default function ResumeATS() {
             </section>
 
             {/* 20 Tailored Resume Questions */}
-            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+            <section className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6 sm:p-8 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-bold text-[#F9FAFB]">
                     {result.questions?.length || 20} Tailored Resume Questions
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#9CA3AF]">
                     Generated specifically from your projects, skills, and experience
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyAllQuestions}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-white/10 bg-[#0D1321] text-xs font-semibold text-[#F9FAFB] hover:border-white/25 self-start sm:self-auto"
                 >
                   {copiedAll ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-[#10B981]" />
                       Copied All!
                     </>
                   ) : (
@@ -593,8 +588,8 @@ export default function ResumeATS() {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       activeCategory === cat
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#5B5BF6] text-white'
+                        : 'bg-[#0D1321] border border-white/10 text-[#9CA3AF] hover:text-[#F9FAFB]'
                     }`}
                   >
                     {cat} ({categoryCounts[cat] ?? 0})
@@ -609,14 +604,14 @@ export default function ResumeATS() {
                   return (
                     <div
                       key={q.id}
-                      className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+                      className="rounded-xl border border-white/[0.08] bg-[#0D1321] p-4 space-y-2.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-semibold text-slate-500">
+                          <span className="text-xs font-mono font-semibold text-[#6B7280]">
                             #{q.id}
                           </span>
-                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100">
+                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-[#5B5BF6]/15 text-[#A5B4FC] border border-[#5B5BF6]/30">
                             {q.category}
                           </span>
                         </div>
@@ -629,7 +624,7 @@ export default function ResumeATS() {
                         </span>
                       </div>
 
-                      <p className="text-sm font-medium text-slate-900 leading-relaxed">
+                      <p className="text-sm font-medium text-[#F9FAFB] leading-relaxed">
                         {q.question}
                       </p>
 
@@ -638,7 +633,7 @@ export default function ResumeATS() {
                           <button
                             type="button"
                             onClick={() => toggleHint(q.id)}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A5B4FC] hover:text-white"
                           >
                             <Lightbulb className="w-3.5 h-3.5" />
                             <span>What interviewers look for</span>
@@ -649,7 +644,7 @@ export default function ResumeATS() {
                             )}
                           </button>
                           {isOpen && (
-                            <p className="mt-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg p-3 leading-relaxed">
+                            <p className="mt-2 text-xs text-[#9CA3AF] bg-[#111827] border border-white/10 rounded-lg p-3 leading-relaxed">
                               {q.focusHint}
                             </p>
                           )}

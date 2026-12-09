@@ -11,6 +11,7 @@ import {
   Trash2,
   UploadCloud,
 } from 'lucide-react';
+import Navbar from '../components/Navbar';
 import { useInterview } from '../context/InterviewContext';
 import { uploadResume } from '../services/api';
 
@@ -98,39 +99,41 @@ export default function Setup() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 py-8 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex flex-col">
+      <Navbar />
+
+      <div className="max-w-3xl w-full mx-auto py-8 px-4 sm:px-6">
         <div className="flex items-center justify-between mb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm text-[#9CA3AF] hover:text-[#F9FAFB]"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to home
+            Back to dashboard
           </Link>
-          <span className="text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-medium text-[#A5B4FC] bg-[#5B5BF6]/15 border border-[#5B5BF6]/30 px-3 py-1 rounded-full">
             Step 1 of 2 · Setup
           </span>
         </div>
 
         <form
           onSubmit={handleContinue}
-          className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"
+          className="bg-[#111827] rounded-2xl border border-white/[0.08] shadow-xl shadow-black/20 p-6 sm:p-8 space-y-6"
         >
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Configure your interview</h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Add your resume and choose the interview focus so Aria can tailor her questions.
+            <h1 className="text-2xl font-bold text-[#F9FAFB]">Configure your interview</h1>
+            <p className="text-sm text-[#9CA3AF] mt-1">
+              Add your resume and choose the interview focus so your AI interviewer can tailor questions.
             </p>
           </div>
 
           {/* Resume section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-slate-800">
-                Resume <span className="text-rose-500">*</span>
+              <label className="block text-sm font-medium text-[#F9FAFB]">
+                Resume <span className="text-rose-400">*</span>
               </label>
-              <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+              <div className="inline-flex rounded-lg bg-[#0D1321] border border-white/10 p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -139,8 +142,8 @@ export default function Setup() {
                   }}
                   className={`px-3 py-1 rounded-md font-medium transition-colors ${
                     mode === 'upload'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#5B5BF6] text-white'
+                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   Upload PDF
@@ -153,8 +156,8 @@ export default function Setup() {
                   }}
                   className={`px-3 py-1 rounded-md font-medium transition-colors ${
                     mode === 'paste'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#5B5BF6] text-white'
+                      : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                   }`}
                 >
                   Paste resume text instead
@@ -164,14 +167,14 @@ export default function Setup() {
 
             {mode === 'upload' ? (
               setup.resumeText && setup.resumeFileName ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 flex items-center justify-between gap-4">
+                <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900 truncate">
+                      <p className="text-sm font-medium text-[#F9FAFB] truncate">
                         {setup.resumeFileName}
                       </p>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-[#9CA3AF]">
                         {setup.resumeChars || setup.resumeText.length} characters extracted
                       </p>
                     </div>
@@ -179,7 +182,7 @@ export default function Setup() {
                   <button
                     type="button"
                     onClick={handleRemoveResume}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Remove
@@ -204,8 +207,8 @@ export default function Setup() {
                   }}
                   className={`rounded-xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
                     isDragging
-                      ? 'border-indigo-500 bg-indigo-50/70'
-                      : 'border-slate-300 hover:border-indigo-400 hover:bg-slate-50'
+                      ? 'border-[#5B5BF6] bg-[#5B5BF6]/10'
+                      : 'border-white/15 bg-[#0D1321] hover:border-[#5B5BF6]/60'
                   }`}
                 >
                   <input
@@ -216,20 +219,20 @@ export default function Setup() {
                     onChange={(e) => handleFile(e.target.files?.[0])}
                   />
                   {uploading ? (
-                    <div className="flex flex-col items-center gap-2 text-indigo-600">
+                    <div className="flex flex-col items-center gap-2 text-[#A5B4FC]">
                       <Loader2 className="w-8 h-8 animate-spin" />
                       <p className="text-sm font-medium">Extracting text from PDF...</p>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-2">
-                      <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-xl bg-[#5B5BF6]/15 text-[#A5B4FC] flex items-center justify-center">
                         <UploadCloud className="w-6 h-6" />
                       </div>
-                      <p className="text-sm font-medium text-slate-800">
+                      <p className="text-sm font-medium text-[#F9FAFB]">
                         Drag and drop your PDF here, or{' '}
-                        <span className="text-indigo-600 underline">browse</span>
+                        <span className="text-[#A5B4FC] underline">browse</span>
                       </p>
-                      <p className="text-xs text-slate-500">PDF only · Max 5 MB</p>
+                      <p className="text-xs text-[#6B7280]">PDF only · Max 5 MB</p>
                     </div>
                   )}
                 </div>
@@ -247,14 +250,12 @@ export default function Setup() {
                     })
                   }
                   placeholder="Paste your resume text here..."
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
                 />
                 <div className="flex items-center justify-between mt-1.5 text-xs">
                   <span
                     className={
-                      trimmedResumeLen > 0
-                        ? 'text-emerald-600 font-medium'
-                        : 'text-slate-500'
+                      trimmedResumeLen > 0 ? 'text-[#10B981] font-medium' : 'text-[#6B7280]'
                     }
                   >
                     {trimmedResumeLen} characters
@@ -263,7 +264,7 @@ export default function Setup() {
                     <button
                       type="button"
                       onClick={handleRemoveResume}
-                      className="text-slate-500 hover:text-rose-600 inline-flex items-center gap-1"
+                      className="text-[#9CA3AF] hover:text-rose-400 inline-flex items-center gap-1"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       Clear
@@ -274,7 +275,7 @@ export default function Setup() {
             )}
 
             {error && (
-              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-start gap-2.5 text-sm text-rose-700">
+              <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 flex items-start gap-2.5 text-sm text-rose-300">
                 <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -286,15 +287,15 @@ export default function Setup() {
             <div>
               <label
                 htmlFor="category-select"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-[#F9FAFB] mb-1.5"
               >
-                Interview category <span className="text-rose-500">*</span>
+                Interview category <span className="text-rose-400">*</span>
               </label>
               <select
                 id="category-select"
                 value={setup.category}
                 onChange={(e) => updateSetup({ category: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
               >
                 <option value="">Select a category...</option>
                 {CATEGORIES.map((cat) => (
@@ -308,7 +309,7 @@ export default function Setup() {
             <div>
               <label
                 htmlFor="duration-select"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-[#F9FAFB] mb-1.5"
               >
                 Duration
               </label>
@@ -316,7 +317,7 @@ export default function Setup() {
                 id="duration-select"
                 value={setup.durationMin}
                 onChange={(e) => updateSetup({ durationMin: Number(e.target.value) })}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
               >
                 {DURATIONS.map((min) => (
                   <option key={min} value={min}>
@@ -329,7 +330,7 @@ export default function Setup() {
 
           {/* Interviewer selector */}
           <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">
+            <label className="block text-sm font-medium text-[#F9FAFB] mb-2">
               Interviewer
             </label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -339,7 +340,7 @@ export default function Setup() {
                   name: 'Aria',
                   initial: 'A',
                   subtitle: 'Female — Warm & structured',
-                  avatarClass: 'from-indigo-500 to-violet-600',
+                  avatarClass: 'from-[#5B5BF6] to-violet-600',
                   comingSoon: false,
                 },
                 {
@@ -347,7 +348,7 @@ export default function Setup() {
                   name: 'Rohan',
                   initial: 'R',
                   subtitle: 'Male — Calm & technical',
-                  avatarClass: 'from-slate-700 to-indigo-700',
+                  avatarClass: 'from-sky-500 to-[#5B5BF6]',
                   comingSoon: false,
                 },
                 {
@@ -355,7 +356,7 @@ export default function Setup() {
                   name: 'Aryan',
                   initial: 'Ar',
                   subtitle: 'Custom Voice · Google AI Studio',
-                  avatarClass: 'from-slate-400 to-slate-500',
+                  avatarClass: 'from-slate-600 to-slate-700',
                   comingSoon: true,
                 },
               ].map((person) => {
@@ -372,14 +373,14 @@ export default function Setup() {
                     }}
                     className={`relative flex flex-col justify-between p-3.5 rounded-xl border text-left transition-all ${
                       person.comingSoon
-                        ? 'border-slate-200 bg-slate-50 opacity-70 cursor-not-allowed'
+                        ? 'border-white/[0.06] bg-[#0D1321]/70 opacity-70 cursor-not-allowed'
                         : selected
-                        ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                        ? 'border-[#5B5BF6] bg-[#5B5BF6]/15 ring-2 ring-[#5B5BF6]/30'
+                        : 'border-white/10 bg-[#0D1321] hover:border-white/25'
                     }`}
                   >
                     {person.comingSoon && (
-                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                         Coming Soon
                       </span>
                     )}
@@ -390,12 +391,12 @@ export default function Setup() {
                         {person.initial}
                       </div>
                       <div className="min-w-0 pr-14 md:pr-0">
-                        <p className="text-sm font-semibold text-slate-900">{person.name}</p>
-                        <p className="text-xs text-slate-600">{person.subtitle}</p>
+                        <p className="text-sm font-semibold text-[#F9FAFB]">{person.name}</p>
+                        <p className="text-xs text-[#9CA3AF]">{person.subtitle}</p>
                       </div>
                     </div>
                     {person.comingSoon && (
-                      <p className="text-[11px] text-slate-500 italic mt-2">
+                      <p className="text-[11px] text-[#6B7280] italic mt-2">
                         Custom cloned AI voice launching soon.
                       </p>
                     )}
@@ -407,7 +408,7 @@ export default function Setup() {
 
           {/* Voice Mode selector */}
           <div>
-            <label className="block text-sm font-medium text-slate-800 mb-2">
+            <label className="block text-sm font-medium text-[#F9FAFB] mb-2">
               Voice Mode
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -431,12 +432,12 @@ export default function Setup() {
                     onClick={() => updateSetup({ voiceMode: opt.id })}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                        ? 'border-[#5B5BF6] bg-[#5B5BF6]/15 ring-2 ring-[#5B5BF6]/30'
+                        : 'border-white/10 bg-[#0D1321] hover:border-white/25'
                     }`}
                   >
-                    <p className="text-sm font-semibold text-slate-900">{opt.title}</p>
-                    <p className="text-xs text-slate-600 mt-0.5">{opt.desc}</p>
+                    <p className="text-sm font-semibold text-[#F9FAFB]">{opt.title}</p>
+                    <p className="text-xs text-[#9CA3AF] mt-0.5">{opt.desc}</p>
                   </button>
                 );
               })}
@@ -447,9 +448,9 @@ export default function Setup() {
           <div>
             <label
               htmlFor="tags-input"
-              className="block text-sm font-medium text-slate-800 mb-1.5"
+              className="block text-sm font-medium text-[#F9FAFB] mb-1.5"
             >
-              Focus tags <span className="text-slate-400 font-normal">(optional)</span>
+              Focus tags <span className="text-[#6B7280] font-normal">(optional)</span>
             </label>
             <input
               id="tags-input"
@@ -457,13 +458,13 @@ export default function Setup() {
               value={setup.tags}
               onChange={(e) => updateSetup({ tags: e.target.value })}
               placeholder="e.g. React, DSA, TCS-style, system design"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
             />
           </div>
 
           {/* Privacy note */}
-          <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex items-center gap-2.5 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+          <div className="rounded-xl bg-[#0D1321] border border-white/10 px-4 py-3 flex items-center gap-2.5 text-xs text-[#9CA3AF]">
+            <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
             <span>
               Your video is never recorded or uploaded. Only your transcript and scores are saved.
             </span>
@@ -475,7 +476,7 @@ export default function Setup() {
               type="button"
               disabled={!isReady || uploading}
               onClick={handleContinue}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5BF6] to-[#4F46E5] hover:from-[#6366F1] hover:to-[#5B5BF6] text-white font-semibold text-sm shadow-lg shadow-[#5B5BF6]/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               Continue to Lobby
               <ArrowRight className="w-4 h-4" />

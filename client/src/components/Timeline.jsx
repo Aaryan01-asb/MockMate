@@ -11,36 +11,36 @@ function formatTimestamp(sec) {
 const EVENT_STYLES = {
   pause: {
     icon: PauseCircle,
-    badge: 'bg-amber-50 text-amber-700 border-amber-200',
-    iconColor: 'text-amber-600',
+    badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    iconColor: 'text-amber-400',
   },
   filler: {
     icon: MessageSquareWarning,
-    badge: 'bg-orange-50 text-orange-700 border-orange-200',
-    iconColor: 'text-orange-600',
+    badge: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+    iconColor: 'text-orange-400',
   },
   strong: {
     icon: CheckCircle2,
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    iconColor: 'text-emerald-600',
+    badge: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30',
+    iconColor: 'text-[#10B981]',
   },
   weak: {
     icon: AlertTriangle,
-    badge: 'bg-rose-50 text-rose-700 border-rose-200',
-    iconColor: 'text-rose-600',
+    badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    iconColor: 'text-rose-400',
   },
 };
 
 export default function Timeline({ events = [] }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 className="text-base font-semibold text-slate-900 mb-1">Replay Timeline</h2>
-      <p className="text-xs text-slate-500 mb-4">
+    <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6">
+      <h2 className="text-base font-semibold text-[#F9FAFB] mb-1">Replay Timeline</h2>
+      <p className="text-xs text-[#9CA3AF] mb-4">
         Key moments detected during your interview
       </p>
 
       {events.length === 0 ? (
-        <p className="text-sm text-slate-500 italic">No notable timeline events recorded.</p>
+        <p className="text-sm text-[#6B7280] italic">No notable timeline events recorded.</p>
       ) : (
         <ul className="space-y-3">
           {events.map((ev, idx) => {
@@ -57,7 +57,7 @@ export default function Timeline({ events = [] }) {
                   {formatTimestamp(ev.tSec)}
                 </span>
                 <Icon className={`w-4 h-4 shrink-0 ${style.iconColor}`} />
-                <span className="text-slate-800">{ev.label}</span>
+                <span className="text-[#F9FAFB]">{ev.label}</span>
               </li>
             );
           })}

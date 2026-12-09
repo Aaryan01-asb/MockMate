@@ -10,7 +10,7 @@ export default function Login() {
   const [searchParams] = useSearchParams();
   const { login, register } = useAuth();
 
-  const [mode, setMode] = useState('login'); // 'login' | 'register'
+  const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -43,23 +43,22 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex flex-col">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="max-w-md w-full bg-[#111827] rounded-2xl border border-white/[0.08] shadow-xl shadow-black/20 p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA3AF] hover:text-[#F9FAFB]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Back home
+              Back to dashboard
             </Link>
           </div>
 
-          {/* Toggle */}
-          <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-sm">
+          <div className="grid grid-cols-2 rounded-xl bg-[#0D1321] border border-white/10 p-1 text-sm">
             <button
               type="button"
               onClick={() => {
@@ -68,8 +67,8 @@ export default function Login() {
               }}
               className={`py-2 rounded-lg font-medium transition-colors ${
                 mode === 'login'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#5B5BF6] text-white'
+                  : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
               }`}
             >
               Log In
@@ -82,8 +81,8 @@ export default function Login() {
               }}
               className={`py-2 rounded-lg font-medium transition-colors ${
                 mode === 'register'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#5B5BF6] text-white'
+                  : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
               }`}
             >
               Create Account
@@ -91,10 +90,10 @@ export default function Login() {
           </div>
 
           <div>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-[#F9FAFB]">
               {mode === 'login' ? 'Welcome back' : 'Create your free account'}
             </h1>
-            <p className="text-xs text-slate-600 mt-1">
+            <p className="text-xs text-[#9CA3AF] mt-1">
               {mode === 'login'
                 ? 'Log in to access your saved interview reports and ATS analyses.'
                 : 'Sign up to automatically save your future interviews and resume reports.'}
@@ -106,9 +105,9 @@ export default function Login() {
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-[#9CA3AF] mb-1"
                 >
-                  Name <span className="text-slate-400 font-normal">(optional)</span>
+                  Name <span className="text-[#6B7280] font-normal">(optional)</span>
                 </label>
                 <input
                   id="auth-name"
@@ -117,7 +116,7 @@ export default function Login() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
                 />
               </div>
             )}
@@ -125,7 +124,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium text-slate-700 mb-1"
+                className="block text-xs font-medium text-[#9CA3AF] mb-1"
               >
                 Email
               </label>
@@ -135,16 +134,16 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-slate-700 mb-1"
+                className="block text-xs font-medium text-[#9CA3AF] mb-1"
               >
-                Password {mode === 'register' && <span className="text-slate-400">(8+ chars)</span>}
+                Password {mode === 'register' && <span className="text-[#6B7280]">(8+ chars)</span>}
               </label>
               <input
                 id="auth-password"
@@ -155,12 +154,12 @@ export default function Login() {
                   if (e.key === 'Enter') handleSubmit();
                 }}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl bg-[#0D1321] border border-white/10 px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder:text-[#6B7280] focus:outline-none focus:border-[#5B5BF6] focus:ring-1 focus:ring-[#5B5BF6]"
               />
             </div>
 
             {error && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 flex items-start gap-2 text-xs text-rose-700">
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 flex items-start gap-2 text-xs text-rose-300">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -170,7 +169,7 @@ export default function Login() {
               type="button"
               disabled={loading}
               onClick={handleSubmit}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5BF6] to-[#4F46E5] hover:from-[#6366F1] hover:to-[#5B5BF6] text-white font-semibold text-sm shadow-lg shadow-[#5B5BF6]/20 disabled:opacity-50 transition-all"
             >
               {loading ? (
                 <>
@@ -191,8 +190,8 @@ export default function Login() {
             </button>
           </div>
 
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed">
-            <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#0D1321] border border-white/10 p-3.5 flex items-start gap-2.5 text-xs text-[#9CA3AF] leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
             <span>
               Optional. Sign in to save your interview reports and ATS history. We store your resume
               text and interview transcripts. You can delete them anytime.

@@ -14,10 +14,10 @@ export default function ConfidenceGauge({ confidenceScore = 0, totals = {} }) {
   const offset = circumference - (clamped / 100) * circumference;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+    <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6 flex flex-col justify-between">
       <div>
-        <h2 className="text-base font-semibold text-slate-900 mb-1">Delivery & Confidence</h2>
-        <p className="text-xs text-slate-500 mb-5">
+        <h2 className="text-base font-semibold text-[#F9FAFB] mb-1">Delivery & Confidence</h2>
+        <p className="text-xs text-[#9CA3AF] mb-5">
           Based on filler rate, speaking pace (110–160 WPM ideal), and long pauses
         </p>
 
@@ -29,7 +29,7 @@ export default function ConfidenceGauge({ confidenceScore = 0, totals = {} }) {
                 cy="50"
                 r={radius}
                 fill="none"
-                stroke="#e2e8f0"
+                stroke="rgba(255,255,255,0.08)"
                 strokeWidth="8"
               />
               <circle
@@ -37,7 +37,7 @@ export default function ConfidenceGauge({ confidenceScore = 0, totals = {} }) {
                 cy="50"
                 r={radius}
                 fill="none"
-                stroke={insufficientData ? '#cbd5e1' : '#4f46e5'}
+                stroke={insufficientData ? '#374151' : '#5B5BF6'}
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -45,29 +45,29 @@ export default function ConfidenceGauge({ confidenceScore = 0, totals = {} }) {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-[#F9FAFB]">
                 {insufficientData ? '—' : clamped}
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500">/ 100</span>
+              <span className="text-[10px] uppercase tracking-wider text-[#6B7280]">/ 100</span>
             </div>
           </div>
 
           <div>
             {insufficientData ? (
-              <div className="inline-flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="inline-flex items-start gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2">
+                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>Not enough speech to score (under 20 words captured).</span>
               </div>
             ) : (
               <div>
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-sm font-semibold text-[#F9FAFB]">
                   {clamped >= 80
                     ? 'Strong, steady delivery'
                     : clamped >= 60
                     ? 'Good delivery with minor habits to polish'
                     : 'Delivery needs pacing & filler control'}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">{words} total words spoken</p>
+                <p className="text-xs text-[#9CA3AF] mt-1">{words} total words spoken</p>
               </div>
             )}
           </div>
@@ -75,28 +75,28 @@ export default function ConfidenceGauge({ confidenceScore = 0, totals = {} }) {
       </div>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-            <MessageSquareWarning className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="rounded-xl bg-[#0D1321] border border-white/10 p-3">
+          <div className="flex items-center gap-1.5 text-xs text-[#9CA3AF] mb-1">
+            <MessageSquareWarning className="w-3.5 h-3.5 text-[#A5B4FC]" />
             <span>Fillers</span>
           </div>
-          <p className="text-lg font-bold text-slate-900">{fillers}</p>
+          <p className="text-lg font-bold text-[#F9FAFB]">{fillers}</p>
         </div>
 
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-            <Activity className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="rounded-xl bg-[#0D1321] border border-white/10 p-3">
+          <div className="flex items-center gap-1.5 text-xs text-[#9CA3AF] mb-1">
+            <Activity className="w-3.5 h-3.5 text-[#A5B4FC]" />
             <span>Avg WPM</span>
           </div>
-          <p className="text-lg font-bold text-slate-900">{avgWpm}</p>
+          <p className="text-lg font-bold text-[#F9FAFB]">{avgWpm}</p>
         </div>
 
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-            <PauseCircle className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="rounded-xl bg-[#0D1321] border border-white/10 p-3">
+          <div className="flex items-center gap-1.5 text-xs text-[#9CA3AF] mb-1">
+            <PauseCircle className="w-3.5 h-3.5 text-[#A5B4FC]" />
             <span>Long pauses</span>
           </div>
-          <p className="text-lg font-bold text-slate-900">{longPauses}</p>
+          <p className="text-lg font-bold text-[#F9FAFB]">{longPauses}</p>
         </div>
       </div>
     </div>

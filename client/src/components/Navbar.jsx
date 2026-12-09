@@ -1,10 +1,17 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, History, LogIn, LogOut, User } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Bell, LogIn, LogOut, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+
+const NAV_TABS = [
+  { label: 'Mock Interviews', to: '/', match: ['/', '/setup', '/lobby'] },
+  { label: 'Resume ATS Check', to: '/resume-ats', match: ['/resume-ats'] },
+  { label: 'History & Reports', to: '/history', match: ['/history'] },
+];
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated, user, logout } = useAuth();
 
   function handleLogout() {
@@ -13,69 +20,117 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-30 bg-[#0D121F]/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-3">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        {/* Left: Logo + Wordmark + AI Coach Pill */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
-            M
-          </div>
-          <div>
-            <span className="font-semibold text-slate-900 tracking-tight">MockMate</span>
-            <span className="hidden md:inline text-xs text-slate-500 ml-2">
-              AI Interview Coach
-            </span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="MockMate Logo"
+            className="h-8 w-auto object-contain"
+            onError={(e) => {
+              e.target.style.display = 'none';
+            }}
+          />
+          <span className="font-bold text-lg text-[#F9FAFB] tracking-tight">MockMate</span>
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
+            AI Coach
+          </span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            to="/resume-ats"
-            className="hidden sm:inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors"
+        {/* Center: Navigation Tabs */}
+        <nav className="hidden md:flex items-center gap-1">
+          {NAV_TABS.map((tab) => {
+            const isActive =
+              tab.match.includes(location.pathname) ||
+              (tab.to === '/history' && location.pathname.startsWith('/report/'));
+            return (
+              <Link
+                key={tab.to}
+                to={tab.to}
+                className={`px-3.5 py-2 text-sm font-medium transition-colors border-b-2 ${
+                  isActive
+                    ? 'text-[#F9FAFB] border-[#5B5BF6]'
+                    : 'text-[#9CA3AF] border-transparent hover:text-[#F9FAFB]'
+                }`}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right: Bell + Beta Pill + User Profile / Auth */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#5B5BF6]/15 text-[#A5B4FC] border border-[#5B5BF6]/30">
+            Beta
+          </span>
+
+          <button
+            type="button"
+            onClick={() => navigate('/history')}
+            title="Recent reports & activity"
+            className="relative p-2 rounded-xl bg-[#111827] border border-white/10 text-[#9CA3AF] hover:text-[#F9FAFB] hover:border-white/20 transition-colors"
           >
-            ATS & 20 Questions
-          </Link>
+            <Bell className="w-4 h-4" />
+            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+          </button>
 
           {isAuthenticated ? (
-            <>
+            <div className="flex items-center gap-2">
               <Link
                 to="/history"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111827] border border-white/10 text-xs font-medium text-[#F9FAFB] hover:border-white/20 max-w-[160px]"
               >
-                <History className="w-4 h-4 text-indigo-600" />
-                <span>History</span>
-              </Link>
-              <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium max-w-[140px] truncate">
-                <User className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                <span className="w-5 h-5 rounded-full bg-[#5B5BF6]/25 text-[#A5B4FC] flex items-center justify-center text-[11px] font-bold shrink-0">
+                  {(user?.name || user?.email || 'U')[0].toUpperCase()}
+                </span>
                 <span className="truncate">{user?.name || user?.email}</span>
-              </span>
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs sm:text-sm font-medium transition-colors"
+                title="Log out"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111827] border border-white/10 text-xs font-medium text-[#9CA3AF] hover:text-[#F9FAFB] hover:border-white/20 transition-colors"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Logout</span>
               </button>
-            </>
+            </div>
           ) : (
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors"
-            >
-              <LogIn className="w-4 h-4 text-indigo-600" />
-              <span>Sign In</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111827] border border-white/10 text-xs text-[#9CA3AF]">
+                <User className="w-3.5 h-3.5 text-[#6B7280]" />
+                Guest
+              </span>
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-xs font-semibold transition-colors"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </Link>
+            </div>
           )}
-
-          <Link
-            to="/setup"
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition-colors"
-          >
-            <span className="hidden sm:inline">Start Interview</span>
-            <span className="sm:hidden">Interview</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
+      </div>
+
+      {/* Mobile Nav Strip */}
+      <div className="flex md:hidden items-center justify-center gap-4 mt-2 pt-2 border-t border-white/5 text-xs">
+        {NAV_TABS.map((tab) => {
+          const isActive = tab.match.includes(location.pathname);
+          return (
+            <Link
+              key={tab.to}
+              to={tab.to}
+              className={`pb-1 font-medium border-b-2 ${
+                isActive ? 'text-[#F9FAFB] border-[#5B5BF6]' : 'text-[#9CA3AF] border-transparent'
+              }`}
+            >
+              {tab.label}
+            </Link>
+          );
+        })}
       </div>
     </header>
   );

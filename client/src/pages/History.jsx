@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -42,19 +41,17 @@ export default function History() {
   const navigate = useNavigate();
   const { isAuthenticated, loading: authLoading, deleteAccount } = useAuth();
 
-  const [activeTab, setActiveTab] = useState('interviews'); // 'interviews' | 'ats'
+  const [activeTab, setActiveTab] = useState('interviews');
   const [interviews, setInterviews] = useState([]);
   const [atsReports, setAtsReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Expandable ATS report cache
   const [expandedAtsId, setExpandedAtsId] = useState(null);
   const [atsDetails, setAtsDetails] = useState({});
   const [atsLoadingId, setAtsLoadingId] = useState(null);
 
-  // Confirmations
-  const [confirmDeleteItem, setConfirmDeleteItem] = useState(null); // { type: 'interview'|'ats', id, label }
+  const [confirmDeleteItem, setConfirmDeleteItem] = useState(null);
   const [deletingItem, setDeletingItem] = useState(false);
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
@@ -137,21 +134,21 @@ export default function History() {
 
   if (!authLoading && !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+      <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex flex-col">
         <Navbar />
         <main className="flex-1 flex items-center justify-center px-4">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+          <div className="max-w-md w-full bg-[#111827] rounded-2xl border border-white/[0.08] shadow-xl p-8 text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#5B5BF6]/15 text-[#A5B4FC] flex items-center justify-center mx-auto">
               <HistoryIcon className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">Sign in to view your History</h1>
-            <p className="text-sm text-slate-600">
+            <h1 className="text-xl font-bold text-[#F9FAFB]">Sign in to view your History</h1>
+            <p className="text-sm text-[#9CA3AF]">
               Your saved mock interview reports, ATS scores, and AI resume improvements appear here
               once you log in.
             </p>
             <Link
               to="/login?redirect=/history"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-sm font-semibold"
             >
               <LogIn className="w-4 h-4" />
               Sign In
@@ -163,14 +160,14 @@ export default function History() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] flex flex-col">
       <Navbar />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Your History</h1>
-            <p className="text-sm text-slate-600">
+            <h1 className="text-2xl font-bold text-[#F9FAFB]">Your History</h1>
+            <p className="text-sm text-[#9CA3AF]">
               Review past mock interviews, ATS reports, and saved resume improvements.
             </p>
           </div>
@@ -178,7 +175,7 @@ export default function History() {
           <button
             type="button"
             onClick={() => setConfirmDeleteAccount(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-white text-rose-700 text-xs font-medium hover:bg-rose-50 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs font-medium hover:bg-rose-500/20 self-start sm:self-auto"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Delete my account
@@ -186,24 +183,24 @@ export default function History() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-start gap-2 text-sm text-rose-700">
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 flex items-start gap-2 text-sm text-rose-300">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Tabs */}
-        <div className="inline-flex rounded-xl bg-slate-200/70 p-1 text-sm">
+        <div className="inline-flex rounded-xl bg-[#111827] border border-white/[0.08] p-1 text-sm">
           <button
             type="button"
             onClick={() => setActiveTab('interviews')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
               activeTab === 'interviews'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#5B5BF6] text-white'
+                : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
             }`}
           >
-            <Video className="w-4 h-4 text-indigo-600" />
+            <Video className="w-4 h-4" />
             Mock Interviews ({interviews.length})
           </button>
           <button
@@ -211,33 +208,32 @@ export default function History() {
             onClick={() => setActiveTab('ats')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
               activeTab === 'ats'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#5B5BF6] text-white'
+                : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
             }`}
           >
-            <FileText className="w-4 h-4 text-indigo-600" />
+            <FileText className="w-4 h-4" />
             Resume ATS and Questions ({atsReports.length})
           </button>
         </div>
 
-        {/* Loading skeleton */}
         {loading || authLoading ? (
           <div className="space-y-3 animate-pulse">
-            <div className="h-20 rounded-2xl bg-slate-200" />
-            <div className="h-20 rounded-2xl bg-slate-200" />
-            <div className="h-20 rounded-2xl bg-slate-200" />
+            <div className="h-20 rounded-2xl bg-[#111827]" />
+            <div className="h-20 rounded-2xl bg-[#111827]" />
+            <div className="h-20 rounded-2xl bg-[#111827]" />
           </div>
         ) : activeTab === 'interviews' ? (
           interviews.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-              <Video className="w-8 h-8 text-slate-400 mx-auto" />
-              <h2 className="text-base font-semibold text-slate-900">No saved interviews yet</h2>
-              <p className="text-sm text-slate-500">
+            <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-10 text-center space-y-3">
+              <Video className="w-8 h-8 text-[#6B7280] mx-auto" />
+              <h2 className="text-base font-semibold text-[#F9FAFB]">No saved interviews yet</h2>
+              <p className="text-sm text-[#9CA3AF]">
                 Complete a mock interview while signed in to see your reports here.
               </p>
               <Link
                 to="/setup"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-sm font-medium"
               >
                 Start Interview
                 <ArrowRight className="w-4 h-4" />
@@ -248,27 +244,27 @@ export default function History() {
               {interviews.map((item) => (
                 <div
                   key={item.sessionId}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-[#111827] rounded-2xl border border-white/[0.08] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-[#F9FAFB]">
                         {item.setup?.category || 'Mock Interview'}
                       </span>
-                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium border border-indigo-100">
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-medium border border-[#10B981]/30">
                         Readiness: {item.report?.overall ?? 0}/100
                       </span>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-[#9CA3AF]">
                         Confidence: {item.report?.confidenceScore ?? 0}/100
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500">{formatDate(item.createdAt)}</p>
+                    <p className="text-xs text-[#6B7280]">{formatDate(item.createdAt)}</p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <Link
                       to={`/report/${item.sessionId}`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-xs font-semibold"
                     >
                       Open Report
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +278,7 @@ export default function History() {
                           label: item.setup?.category || 'Mock Interview',
                         })
                       }
-                      className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50"
+                      className="p-2 rounded-xl border border-white/10 text-[#9CA3AF] hover:text-rose-400 hover:border-rose-500/30 hover:bg-rose-500/10"
                       title="Delete interview"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -293,15 +289,15 @@ export default function History() {
             </div>
           )
         ) : atsReports.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-            <FileText className="w-8 h-8 text-slate-400 mx-auto" />
-            <h2 className="text-base font-semibold text-slate-900">No saved ATS reports yet</h2>
-            <p className="text-sm text-slate-500">
+          <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-10 text-center space-y-3">
+            <FileText className="w-8 h-8 text-[#6B7280] mx-auto" />
+            <h2 className="text-base font-semibold text-[#F9FAFB]">No saved ATS reports yet</h2>
+            <p className="text-sm text-[#9CA3AF]">
               Run a Resume ATS & 20 Questions check while signed in to save it here.
             </p>
             <Link
               to="/resume-ats"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B5BF6] hover:bg-[#6366F1] text-white text-sm font-medium"
             >
               Run ATS Check
               <ArrowRight className="w-4 h-4" />
@@ -317,32 +313,32 @@ export default function History() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+                  className="bg-[#111827] rounded-2xl border border-white/[0.08] overflow-hidden"
                 >
                   <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[#F9FAFB]">
                           {item.targetRole || 'General Role'}
                         </span>
-                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#5B5BF6]/15 text-[#A5B4FC] font-semibold border border-[#5B5BF6]/30">
                           ATS: {item.atsScore}/100 · {item.verdict}
                         </span>
                         {item.hasImprovementReport && (
-                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-medium border border-[#10B981]/30">
                             <Sparkles className="w-3 h-3" />
                             AI Rewrite Saved
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500">{formatDate(item.createdAt)}</p>
+                      <p className="text-xs text-[#6B7280]">{formatDate(item.createdAt)}</p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleToggleAts(item.id)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/10 bg-[#0D1321] text-[#F9FAFB] text-xs font-semibold hover:border-white/25"
                       >
                         {isExpanded ? 'Hide Details' : 'View Report'}
                         {isExpanded ? (
@@ -360,7 +356,7 @@ export default function History() {
                             label: item.targetRole || 'ATS Report',
                           })
                         }
-                        className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50"
+                        className="p-2 rounded-xl border border-white/10 text-[#9CA3AF] hover:text-rose-400 hover:border-rose-500/30 hover:bg-rose-500/10"
                         title="Delete ATS report"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -369,41 +365,41 @@ export default function History() {
                   </div>
 
                   {isExpanded && (
-                    <div className="border-t border-slate-200 bg-slate-50/60 p-5 space-y-5">
+                    <div className="border-t border-white/10 bg-[#0D1321] p-5 space-y-5">
                       {isLoadingDetail || !detail ? (
-                        <div className="flex items-center gap-2 text-sm text-slate-500">
-                          <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+                        <div className="flex items-center gap-2 text-sm text-[#9CA3AF]">
+                          <Loader2 className="w-4 h-4 animate-spin text-[#5B5BF6]" />
                           Loading full ATS report...
                         </div>
                       ) : (
                         <>
-                          <p className="text-sm text-slate-700 leading-relaxed">{detail.summary}</p>
+                          <p className="text-sm text-[#9CA3AF] leading-relaxed">{detail.summary}</p>
 
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
-                              <h3 className="text-xs font-semibold text-emerald-700 uppercase">
+                            <div className="bg-[#111827] rounded-xl border border-white/[0.08] p-4 space-y-2">
+                              <h3 className="text-xs font-semibold text-[#10B981] uppercase">
                                 Strengths
                               </h3>
-                              <ul className="space-y-1 text-xs text-slate-700">
+                              <ul className="space-y-1 text-xs text-[#9CA3AF]">
                                 {(detail.strengths || []).map((s, idx) => (
                                   <li key={idx}>• {s}</li>
                                 ))}
                               </ul>
                             </div>
 
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
-                              <h3 className="text-xs font-semibold text-indigo-700 uppercase">
+                            <div className="bg-[#111827] rounded-xl border border-white/[0.08] p-4 space-y-2">
+                              <h3 className="text-xs font-semibold text-[#A5B4FC] uppercase">
                                 Improvements
                               </h3>
-                              <ul className="space-y-1 text-xs text-slate-700">
+                              <ul className="space-y-1 text-xs text-[#9CA3AF]">
                                 {(detail.improvements || []).map((imp, idx) => (
                                   <li key={idx}>• {imp}</li>
                                 ))}
                               </ul>
                             </div>
 
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
-                              <h3 className="text-xs font-semibold text-amber-700 uppercase flex items-center gap-1">
+                            <div className="bg-[#111827] rounded-xl border border-white/[0.08] p-4 space-y-2">
+                              <h3 className="text-xs font-semibold text-amber-300 uppercase flex items-center gap-1">
                                 <Tag className="w-3.5 h-3.5" />
                                 Missing Keywords
                               </h3>
@@ -411,7 +407,7 @@ export default function History() {
                                 {(detail.missingKeywords || []).map((kw, idx) => (
                                   <span
                                     key={idx}
-                                    className="px-2 py-0.5 rounded-full text-xs bg-amber-50 text-amber-800 border border-amber-200"
+                                    className="px-2 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-300 border border-amber-500/20"
                                   >
                                     {kw}
                                   </span>
@@ -420,15 +416,14 @@ export default function History() {
                             </div>
                           </div>
 
-                          {/* Saved Improve my resume report */}
                           {detail.improvementReport && (
-                            <div className="bg-white rounded-xl border border-indigo-200 p-5 space-y-4">
-                              <div className="flex items-center gap-2 text-indigo-700 font-semibold text-sm">
+                            <div className="bg-[#111827] rounded-xl border border-[#5B5BF6]/30 p-5 space-y-4">
+                              <div className="flex items-center gap-2 text-[#A5B4FC] font-semibold text-sm">
                                 <Sparkles className="w-4 h-4" />
                                 <h3>Saved AI Resume Improvements</h3>
                               </div>
                               {detail.improvementReport.headlineSummary && (
-                                <p className="text-xs text-slate-700 bg-indigo-50/50 rounded-lg p-3">
+                                <p className="text-xs text-[#9CA3AF] bg-[#5B5BF6]/10 rounded-lg p-3">
                                   {detail.improvementReport.headlineSummary}
                                 </p>
                               )}
@@ -436,19 +431,20 @@ export default function History() {
                                 {(detail.improvementReport.rewrittenBullets || []).map((b, idx) => (
                                   <div
                                     key={idx}
-                                    className="rounded-lg border border-slate-200 p-3 space-y-1.5 text-xs"
+                                    className="rounded-lg border border-white/10 bg-[#0D1321] p-3 space-y-1.5 text-xs"
                                   >
                                     {b.original && (
-                                      <p className="text-slate-500">
-                                        <strong>Original:</strong> {b.original}
+                                      <p className="text-[#9CA3AF]">
+                                        <strong className="text-[#F9FAFB]">Original:</strong>{' '}
+                                        {b.original}
                                       </p>
                                     )}
-                                    <p className="text-slate-900">
-                                      <strong className="text-emerald-700">Improved:</strong>{' '}
+                                    <p className="text-[#F9FAFB]">
+                                      <strong className="text-[#10B981]">Improved:</strong>{' '}
                                       {b.improved}
                                     </p>
                                     {b.impactNote && (
-                                      <p className="text-indigo-600">{b.impactNote}</p>
+                                      <p className="text-[#A5B4FC]">{b.impactNote}</p>
                                     )}
                                   </div>
                                 ))}
@@ -456,24 +452,23 @@ export default function History() {
                             </div>
                           )}
 
-                          {/* All 20 questions */}
                           <div className="space-y-2">
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
                               All {detail.questions?.length || 0} Tailored Questions
                             </h3>
                             <div className="space-y-2">
                               {(detail.questions || []).map((q, idx) => (
                                 <div
                                   key={q.id ?? idx}
-                                  className="bg-white rounded-xl border border-slate-200 p-3.5 text-xs space-y-1"
+                                  className="bg-[#111827] rounded-xl border border-white/[0.08] p-3.5 text-xs space-y-1"
                                 >
-                                  <div className="flex items-center justify-between text-slate-500">
+                                  <div className="flex items-center justify-between text-[#6B7280]">
                                     <span>
                                       #{q.id ?? idx + 1} · {q.category}
                                     </span>
                                     <span>{q.difficulty}</span>
                                   </div>
-                                  <p className="text-sm font-medium text-slate-900">
+                                  <p className="text-sm font-medium text-[#F9FAFB]">
                                     {q.question}
                                   </p>
                                 </div>
@@ -491,20 +486,19 @@ export default function History() {
         )}
       </main>
 
-      {/* Delete Item Confirmation */}
       {confirmDeleteItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 max-w-sm w-full shadow-xl space-y-4">
-            <h2 className="text-lg font-bold text-slate-900">Delete saved item?</h2>
-            <p className="text-sm text-slate-600">
-              Permanently delete <strong>{confirmDeleteItem.label}</strong>? This cannot be undone.
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+          <div className="bg-[#111827] rounded-2xl border border-white/10 p-6 max-w-sm w-full shadow-xl space-y-4">
+            <h2 className="text-lg font-bold text-[#F9FAFB]">Delete saved item?</h2>
+            <p className="text-sm text-[#9CA3AF]">
+              Permanently delete <strong className="text-[#F9FAFB]">{confirmDeleteItem.label}</strong>? This cannot be undone.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 disabled={deletingItem}
                 onClick={() => setConfirmDeleteItem(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-white/10 text-sm font-medium text-[#9CA3AF] hover:text-[#F9FAFB]"
               >
                 Cancel
               </button>
@@ -521,12 +515,11 @@ export default function History() {
         </div>
       )}
 
-      {/* Delete Account Confirmation */}
       {confirmDeleteAccount && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 max-w-sm w-full shadow-xl space-y-4">
-            <h2 className="text-lg font-bold text-slate-900">Delete your account?</h2>
-            <p className="text-sm text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+          <div className="bg-[#111827] rounded-2xl border border-white/10 p-6 max-w-sm w-full shadow-xl space-y-4">
+            <h2 className="text-lg font-bold text-[#F9FAFB]">Delete your account?</h2>
+            <p className="text-sm text-[#9CA3AF]">
               This will permanently delete your account, all saved interview reports, and all ATS &
               improvement reports.
             </p>
@@ -535,7 +528,7 @@ export default function History() {
                 type="button"
                 disabled={deletingAccount}
                 onClick={() => setConfirmDeleteAccount(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-white/10 text-sm font-medium text-[#9CA3AF] hover:text-[#F9FAFB]"
               >
                 Cancel
               </button>

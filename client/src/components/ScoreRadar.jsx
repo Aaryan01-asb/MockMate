@@ -18,36 +18,38 @@ export default function ScoreRadar({ radar = {} }) {
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 className="text-base font-semibold text-slate-900 mb-1">Answer Quality Breakdown</h2>
-      <p className="text-xs text-slate-500 mb-4">Average scores across evaluated answers (0–10)</p>
+    <div className="bg-[#111827] rounded-2xl border border-white/[0.08] p-6">
+      <h2 className="text-base font-semibold text-[#F9FAFB] mb-1">Answer Quality Breakdown</h2>
+      <p className="text-xs text-[#9CA3AF] mb-4">Average scores across evaluated answers (0–10)</p>
       <div className="w-full h-64">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} outerRadius="72%">
-            <PolarGrid stroke="#e2e8f0" />
+            <PolarGrid stroke="rgba(255,255,255,0.1)" />
             <PolarAngleAxis
               dataKey="axis"
-              tick={{ fill: '#334155', fontSize: 12, fontWeight: 500 }}
+              tick={{ fill: '#D1D5DB', fontSize: 12, fontWeight: 500 }}
             />
             <PolarRadiusAxis
               angle={30}
               domain={[0, 10]}
               tickCount={6}
-              tick={{ fill: '#94a3b8', fontSize: 10 }}
+              tick={{ fill: '#6B7280', fontSize: 10 }}
             />
             <Radar
               name="Score"
               dataKey="score"
-              stroke="#4f46e5"
-              fill="#4f46e5"
-              fillOpacity={0.25}
+              stroke="#5B5BF6"
+              fill="#5B5BF6"
+              fillOpacity={0.3}
               strokeWidth={2}
             />
             <Tooltip
               formatter={(value) => [`${value} / 10`, 'Score']}
               contentStyle={{
+                backgroundColor: '#0D1321',
                 borderRadius: '0.75rem',
-                borderColor: '#e2e8f0',
+                borderColor: 'rgba(255,255,255,0.1)',
+                color: '#F9FAFB',
                 fontSize: '12px',
               }}
             />
