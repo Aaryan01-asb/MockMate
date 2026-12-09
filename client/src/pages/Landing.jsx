@@ -77,13 +77,21 @@ export default function Landing() {
               </span>
             </div>
           </div>
-          <Link
-            to="/setup"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
-          >
-            Start Interview
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <Link
+              to="/resume-ats"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors"
+            >
+              ATS & 20 Questions
+            </Link>
+            <Link
+              to="/setup"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition-colors"
+            >
+              Start Interview
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -105,13 +113,22 @@ export default function Landing() {
             your answers aloud. Get instant follow-up questions, speech delivery metrics, and
             concrete answer rewrites in one clear report.
           </p>
-          <Link
-            to="/setup"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-base shadow-md shadow-indigo-600/20 hover:bg-indigo-700 transition-all"
-          >
-            Start Interview
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/setup"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-base shadow-md shadow-indigo-600/20 hover:bg-indigo-700 transition-all"
+            >
+              Start Interview
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              to="/resume-ats"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold text-base hover:bg-slate-50 transition-all"
+            >
+              <FileText className="w-5 h-5 text-indigo-600" />
+              ATS & 20 Questions
+            </Link>
+          </div>
         </section>
 
         {/* How it works */}

@@ -5,6 +5,7 @@ import Setup from './pages/Setup';
 import Lobby from './pages/Lobby';
 import Meeting from './pages/Meeting';
 import Report from './pages/Report';
+import ResumeATS from './pages/ResumeATS';
 import { useInterview } from './context/InterviewContext';
 import { checkHealth } from './services/api';
 
@@ -26,6 +27,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/setup" element={<Setup />} />
+      <Route path="/resume-ats" element={<ResumeATS />} />
       <Route
         path="/lobby"
         element={

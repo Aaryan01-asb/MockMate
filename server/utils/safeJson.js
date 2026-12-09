@@ -143,9 +143,120 @@ function parseEvaluationResponse(rawText, { category, needNextQuestion = true, f
   }
 }
 
+const ATS_CATEGORIES = [
+  'Technical',
+  'Project Deep-Dive',
+  'Behavioral',
+  'System/Problem Solving',
+];
+const ATS_DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
+
+function normalizeAtsCategory(val) {
+  const s = String(val || '').toLowerCase();
+  if (s.includes('project')) return 'Project Deep-Dive';
+  if (s.includes('behav') || s.includes('hr')) return 'Behavioral';
+  if (s.includes('system') || s.includes('problem')) return 'System/Problem Solving';
+  if (s.includes('tech')) return 'Technical';
+  return ATS_CATEGORIES.includes(val) ? val : 'Technical';
+}
+
+function normalizeAtsDifficulty(val) {
+  const s = String(val || '').toLowerCase();
+  if (s === 'easy') return 'Easy';
+  if (s === 'hard') return 'Hard';
+  return ATS_DIFFICULTIES.includes(val) ? val : 'Medium';
+}
+
+const atsQuestionSchema = z.object({
+  id: z.any().optional(),
+  category: z.any().transform(normalizeAtsCategory),
+  difficulty: z.any().transform(normalizeAtsDifficulty),
+  question: z.string().min(1),
+  focusHint: z.any().optional().default('').transform((v) => String(v || '')),
+});
+
+const atsResultSchema = z.object({
+  atsScore: z.any().transform((v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 50;
+    return Math.max(0, Math.min(100, Math.round(n)));
+  }),
+  verdict: z.any().optional().default('Needs Polish').transform((v) => String(v || 'Needs Polish')),
+  summary: z.any().optional().default('').transform((v) => String(v || '')),
+  strengths: z
+    .array(z.any())
+    .optional()
+    .default([])
+    .transform((arr) => arr.slice(0, 6).map((s) => String(s)).filter(Boolean)),
+  improvements: z
+    .array(z.any())
+    .optional()
+    .default([])
+    .transform((arr) => arr.slice(0, 6).map((s) => String(s)).filter(Boolean)),
+  missingKeywords: z
+    .array(z.any())
+    .optional()
+    .default([])
+    .transform((arr) => arr.slice(0, 12).map((s) => String(s)).filter(Boolean)),
+  questions: z.array(atsQuestionSchema).min(1),
+});
+
+/**
+ * Defensively parse raw LLM output for ATS analysis + 20 questions.
+ * Returns null if unparseable or missing questions.
+ */
+function parseAtsResponse(rawText) {
+  try {
+    if (!rawText || typeof rawText !== 'string') return null;
+
+    const cleaned = rawText
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+
+    let parsed;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch {
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      if (start !== -1 && end > start) {
+        parsed = JSON.parse(cleaned.slice(start, end + 1));
+      } else {
+        return null;
+      }
+    }
+
+    const validated = atsResultSchema.safeParse(parsed);
+    if (!validated.success) return null;
+
+    const data = validated.data;
+    const normalizedQuestions = data.questions.slice(0, 20).map((q, idx) => ({
+      id: idx + 1,
+      category: q.category,
+      difficulty: q.difficulty,
+      question: q.question.trim(),
+      focusHint: q.focusHint.trim(),
+    }));
+
+    return {
+      atsScore: data.atsScore,
+      verdict: data.verdict.trim(),
+      summary: data.summary.trim(),
+      strengths: data.strengths,
+      improvements: data.improvements,
+      missingKeywords: data.missingKeywords,
+      questions: normalizedQuestions,
+    };
+  } catch {
+    return null;
+  }
+}
+
 module.exports = {
   GENERIC_QUESTIONS,
   getFallbackQuestion,
   getFallbackEvaluation,
   parseEvaluationResponse,
+  parseAtsResponse,
 };

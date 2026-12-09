@@ -26,19 +26,19 @@ async function withTimeout(promise, ms) {
   }
 }
 
-async function callWithRetry(fn) {
+async function callWithRetry(fn, timeoutMs = TIMEOUT_MS) {
   try {
-    return await withTimeout(fn(), TIMEOUT_MS);
+    return await withTimeout(fn(), timeoutMs);
   } catch (firstErr) {
     // Retry once on failure
-    return await withTimeout(fn(), TIMEOUT_MS);
+    return await withTimeout(fn(), timeoutMs);
   }
 }
 
 /**
  * Call Gemini with JSON output mode (temperature 0.4 by default).
  */
-async function generateJson({ systemInstruction, userPrompt, temperature = 0.4 }) {
+async function generateJson({ systemInstruction, userPrompt, temperature = 0.4, timeoutMs = TIMEOUT_MS }) {
   const ai = getClient();
   const model = getModelName();
 
@@ -53,7 +53,7 @@ async function generateJson({ systemInstruction, userPrompt, temperature = 0.4 }
       },
     });
     return response.text;
-  });
+  }, timeoutMs);
 }
 
 /**

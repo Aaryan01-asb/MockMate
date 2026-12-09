@@ -63,3 +63,23 @@ export async function getSession(sessionId) {
   const res = await fetch(`${API_URL}/api/sessions/${encodeURIComponent(sessionId)}`);
   return parseResponse(res);
 }
+
+export async function analyzeResumeAts({ file, resumeText, targetRole }) {
+  if (file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (targetRole) formData.append('targetRole', targetRole);
+    const res = await fetch(`${API_URL}/api/resume/ats-analyze`, {
+      method: 'POST',
+      body: formData,
+    });
+    return parseResponse(res);
+  }
+
+  const res = await fetch(`${API_URL}/api/resume/ats-analyze`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ resumeText, targetRole }),
+  });
+  return parseResponse(res);
+}
