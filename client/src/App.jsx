@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Dashboard from './pages/Dashboard';
+import Landing from './pages/Landing';
 import Setup from './pages/Setup';
 import Lobby from './pages/Lobby';
 import Meeting from './pages/Meeting';
@@ -27,7 +27,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Dashboard />} />
+      <Route path="/" element={<Landing />} />
       <Route path="/setup" element={<Setup />} />
       <Route path="/resume-ats" element={<ResumeATS />} />
       <Route path="/login" element={<Login />} />

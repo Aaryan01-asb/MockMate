@@ -4,7 +4,7 @@ import { Bell, LogIn, LogOut, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_TABS = [
-  { label: 'Mock Interviews', to: '/', match: ['/', '/setup', '/lobby'] },
+  { label: 'Mock Interviews', to: '/setup', match: ['/setup', '/lobby'] },
   { label: 'Resume ATS Check', to: '/resume-ats', match: ['/resume-ats'] },
   { label: 'History & Reports', to: '/history', match: ['/history'] },
 ];
