@@ -14,9 +14,15 @@ import Captions from '../components/Captions';
 import ControlBar from '../components/ControlBar';
 import ConfirmDialog from '../components/ConfirmDialog';
 
+const getInterviewerName = (interviewer) => {
+  if (interviewer === 'aryan') return 'Aryan';
+  if (interviewer === 'rohan') return 'Rohan';
+  return 'Aria';
+};
+
 const getFallbackOpening = (interviewer) => {
-  const name = interviewer === 'rohan' ? 'Rohan' : 'Aria';
-  return `Hi, I'm ${name}, and I'll be your interviewer today. Let's begin. Tell me about yourself.`;
+  const name = getInterviewerName(interviewer);
+  return `Hi, I'm ${name}, your MockMate interviewer today. Let's begin. Tell me about yourself.`;
 };
 
 const CLOSING_LINE =
@@ -35,8 +41,10 @@ const getStatusLabels = (interviewerName) => ({
 export default function Meeting() {
   const navigate = useNavigate();
   const { setup, updateSetup, mediaStreamRef, stopMediaStream } = useInterview();
-  const interviewer = setup.interviewer === 'rohan' ? 'rohan' : 'aria';
-  const interviewerName = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const interviewer = ['aria', 'rohan', 'aryan'].includes(setup.interviewer)
+    ? setup.interviewer
+    : 'aria';
+  const interviewerName = getInterviewerName(interviewer);
   const voiceMode = setup.voiceMode === 'ai' ? 'ai' : 'instant';
   const STATUS_LABELS = getStatusLabels(interviewerName);
 
@@ -420,16 +428,19 @@ export default function Meeting() {
       setMachineState('FETCH_FIRST_Q');
       let opening = getFallbackOpening(interviewer);
       try {
-        const res = await getOpeningQuestion({
-          resumeText: setup.resumeText,
-          category: setup.category,
-          tags: setup.tags || '',
-          durationMin: Number(setup.durationMin) || 7,
-          interviewer,
-        });
+        const res = await Promise.race([
+          getOpeningQuestion({
+            resumeText: setup.resumeText,
+            category: setup.category,
+            tags: setup.tags || '',
+            durationMin: Number(setup.durationMin) || 7,
+            interviewer,
+          }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500)),
+        ]);
         if (res?.question) opening = res.question;
       } catch {
-        // Fallback already set
+        // Speak fallback immediately (~1s max) if server is cold-starting
       }
 
       if (endedRef.current) return;
@@ -536,10 +547,10 @@ export default function Meeting() {
           <button
             type="button"
             onClick={() => updateSetup({ voiceMode: voiceMode === 'instant' ? 'ai' : 'instant' })}
-            title="Switch between Instant Browser Voice and Gemini AI Voice"
+            title="Switch between Instant Browser Voice (Fast) and Gemini AI Voice"
             className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-neutral-700"
           >
-            {voiceMode === 'instant' ? '⚡ Instant Voice' : '✨ AI Voice'}
+            {voiceMode === 'instant' ? '⚡ Instant Voice (Fast)' : '✨ Gemini AI Voice'}
           </button>
           <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-neutral-900 border border-neutral-800 text-indigo-300">
             {STATUS_LABELS[engineState] || engineState}

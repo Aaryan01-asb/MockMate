@@ -19,12 +19,8 @@ router.post('/', async (req, res) => {
     }
 
     const { text, interviewer } = parsed.data;
-    if (interviewer === 'aryan' && !process.env.ARYAN_VOICE_ID) {
-      return res.status(400).json({ error: 'Aryan voice is coming soon.' });
-    }
-
     const t0 = Date.now();
-    const result = await generateSpeech({ text, interviewer });
+    const result = await generateSpeech({ text, interviewer, timeoutMs: 3500 });
     console.log(`[tts] tts_ms=${Date.now() - t0}`);
     return res.json(result);
   } catch (err) {

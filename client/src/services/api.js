@@ -73,7 +73,7 @@ export async function getOpeningQuestion({ resumeText, category, tags, durationM
 
 export async function synthesizeSpeech({ text, interviewer = 'aria' }) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 16000);
+  const timer = setTimeout(() => controller.abort(), 3500);
   try {
     const res = await authFetch(`${API_URL}/api/tts`, {
       method: 'POST',

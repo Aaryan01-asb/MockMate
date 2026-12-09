@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { useInterview } from '../context/InterviewContext';
-import { uploadResume } from '../services/api';
+import { checkHealth, uploadResume } from '../services/api';
 
 const CATEGORIES = [
   'Software Engineering',
@@ -38,6 +38,11 @@ export default function Setup() {
   const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+
+  // Warm the server on Setup mount so interview start is instant
+  useEffect(() => {
+    checkHealth().catch(() => {});
+  }, []);
 
   const trimmedResumeLen = setup.resumeText ? setup.resumeText.trim().length : 0;
   const isReady = trimmedResumeLen > 0 && Boolean(setup.category);
@@ -340,66 +345,57 @@ export default function Setup() {
                   name: 'Aria',
                   initial: 'A',
                   subtitle: 'Female — Warm & structured',
+                  badge: 'Popular',
+                  badgeClass: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30',
                   avatarClass: 'from-[#5B5BF6] to-violet-600',
-                  comingSoon: false,
                 },
                 {
                   id: 'rohan',
                   name: 'Rohan',
                   initial: 'R',
                   subtitle: 'Male — Calm & technical',
+                  badge: 'Tech Focus',
+                  badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
                   avatarClass: 'from-sky-500 to-[#5B5BF6]',
-                  comingSoon: false,
                 },
                 {
                   id: 'aryan',
                   name: 'Aryan',
                   initial: 'Ar',
-                  subtitle: 'Custom Voice · Google AI Studio',
-                  avatarClass: 'from-slate-600 to-slate-700',
-                  comingSoon: true,
+                  subtitle: 'Male · Sharp & practical, System Design Lead',
+                  badge: 'System Design',
+                  badgeClass: 'bg-[#5B5BF6]/15 text-[#A5B4FC] border-[#5B5BF6]/30',
+                  avatarClass: 'from-amber-500 to-[#5B5BF6]',
                 },
               ].map((person) => {
-                const selected = !person.comingSoon && (setup.interviewer || 'aria') === person.id;
+                const selected = (setup.interviewer || 'aria') === person.id;
                 return (
                   <button
                     key={person.id}
                     type="button"
-                    disabled={person.comingSoon}
-                    onClick={() => {
-                      if (!person.comingSoon) {
-                        updateSetup({ interviewer: person.id });
-                      }
-                    }}
+                    onClick={() => updateSetup({ interviewer: person.id })}
                     className={`relative flex flex-col justify-between p-3.5 rounded-xl border text-left transition-all ${
-                      person.comingSoon
-                        ? 'border-white/[0.06] bg-[#0D1321]/70 opacity-70 cursor-not-allowed'
-                        : selected
+                      selected
                         ? 'border-[#5B5BF6] bg-[#5B5BF6]/15 ring-2 ring-[#5B5BF6]/30'
                         : 'border-white/10 bg-[#0D1321] hover:border-white/25'
                     }`}
                   >
-                    {person.comingSoon && (
-                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                        Coming Soon
-                      </span>
-                    )}
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
                       <div
-                        className={`w-10 h-10 rounded-full bg-gradient-to-br ${person.avatarClass} text-white font-bold text-sm flex items-center justify-center shrink-0`}
+                        className={`w-9 h-9 rounded-full bg-gradient-to-br ${person.avatarClass} text-white font-bold text-xs flex items-center justify-center shrink-0`}
                       >
                         {person.initial}
                       </div>
-                      <div className="min-w-0 pr-14 md:pr-0">
-                        <p className="text-sm font-semibold text-[#F9FAFB]">{person.name}</p>
-                        <p className="text-xs text-[#9CA3AF]">{person.subtitle}</p>
-                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${person.badgeClass}`}
+                      >
+                        {person.badge}
+                      </span>
                     </div>
-                    {person.comingSoon && (
-                      <p className="text-[11px] text-[#6B7280] italic mt-2">
-                        Custom cloned AI voice launching soon.
-                      </p>
-                    )}
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#F9FAFB]">{person.name}</p>
+                      <p className="text-xs text-[#9CA3AF] mt-0.5">{person.subtitle}</p>
+                    </div>
                   </button>
                 );
               })}

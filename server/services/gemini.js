@@ -120,21 +120,18 @@ function pcm16ToWavBase64(pcmBase64, sampleRate = 24000) {
 
 /**
  * Generate spoken audio using Gemini TTS prebuilt voices.
- * "aria" -> Kore (female), "rohan" -> Puck (male).
+ * "aria" -> Kore (female), "rohan" -> Puck (male), "aryan" -> Fenrir (male).
+ * Strict 3.5s timeout with zero retries so startup/turns never hang.
  */
-async function generateSpeech({ text, interviewer = 'aria', timeoutMs = 15000 }) {
+async function generateSpeech({ text, interviewer = 'aria', timeoutMs = 3500 }) {
   const ai = getClient();
   const ttsModel = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
   const voiceName =
     interviewer === 'aryan'
-      ? process.env.ARYAN_VOICE_ID
+      ? 'Fenrir'
       : interviewer === 'rohan'
       ? 'Puck'
       : 'Kore';
-
-  if (!voiceName) {
-    throw new Error('Voice ID is not configured');
-  }
 
   const response = await withTimeout(
     ai.models.generateContent({

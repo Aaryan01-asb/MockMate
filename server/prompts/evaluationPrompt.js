@@ -1,7 +1,7 @@
-const { getInterviewerRules } = require('./questionPrompt');
+const { getInterviewerDisplayName, getInterviewerRules } = require('./questionPrompt');
 
 function getEvaluationSystemInstruction(interviewer = 'aria') {
-  const name = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const name = getInterviewerDisplayName(interviewer);
   return [
     'You are a strict but fair interview coach evaluating a spoken answer transcribed by speech recognition.',
     'Ignore minor transcription errors and filler words when judging content.',

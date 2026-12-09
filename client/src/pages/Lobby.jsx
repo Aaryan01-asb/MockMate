@@ -32,8 +32,17 @@ export default function Lobby() {
   const [micLevel, setMicLevel] = useState(0);
   const [mediaError, setMediaError] = useState(null);
   const speechSupported = getSpeechRecognitionAvailable();
-  const interviewer = setup.interviewer === 'rohan' ? 'rohan' : 'aria';
-  const interviewerName = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const interviewer = ['aria', 'rohan', 'aryan'].includes(setup.interviewer)
+    ? setup.interviewer
+    : 'aria';
+  const interviewerName =
+    interviewer === 'aryan' ? 'Aryan' : interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const interviewerSubtitle =
+    interviewer === 'aryan'
+      ? 'Male · Sharp & practical'
+      : interviewer === 'rohan'
+      ? 'Male · Calm & technical'
+      : 'Female · Warm & structured';
 
   const stopAnalyser = useCallback(() => {
     if (rafRef.current) {
@@ -239,15 +248,19 @@ export default function Lobby() {
                   <dd className="mt-1 flex items-center gap-2 font-medium text-[#F9FAFB]">
                     <span
                       className={`w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center ${
-                        interviewer === 'rohan' ? 'bg-sky-600' : 'bg-[#5B5BF6]'
+                        interviewer === 'aryan'
+                          ? 'bg-amber-600'
+                          : interviewer === 'rohan'
+                          ? 'bg-sky-600'
+                          : 'bg-[#5B5BF6]'
                       }`}
                     >
-                      {interviewerName[0]}
+                      {interviewer === 'aryan' ? 'Ar' : interviewerName[0]}
                     </span>
                     <span>
                       {interviewerName}{' '}
                       <span className="text-xs font-normal text-[#9CA3AF]">
-                        ({interviewer === 'rohan' ? 'Male · Calm & technical' : 'Female · Warm & structured'})
+                        ({interviewerSubtitle})
                       </span>
                     </span>
                   </dd>

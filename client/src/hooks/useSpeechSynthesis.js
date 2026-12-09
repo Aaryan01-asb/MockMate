@@ -1,18 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { synthesizeSpeech } from '../services/api';
 
-const MALE_VOICE_HINTS = [
+const ROHAN_VOICE_HINTS = [
   'rishi',
   'david',
+  'ravi',
+  'guy',
+  'george',
+  'prabhat',
   'mark',
   'daniel',
   'google uk english male',
-  'ravi',
-  'guy',
-  'alex',
-  'george',
+  'male',
+];
+
+const ARYAN_VOICE_HINTS = [
+  'daniel',
+  'google uk english male',
+  'mark',
   'ryan',
-  'prabhat',
+  'alex',
+  'david',
+  'rishi',
+  'george',
   'male',
 ];
 
@@ -35,7 +45,12 @@ function pickVoice(voices, interviewer = 'aria') {
   const enVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
   const pool = enVoices.length > 0 ? enVoices : voices;
 
-  const hints = interviewer === 'rohan' ? MALE_VOICE_HINTS : FEMALE_VOICE_HINTS;
+  const hints =
+    interviewer === 'aryan'
+      ? ARYAN_VOICE_HINTS
+      : interviewer === 'rohan'
+      ? ROHAN_VOICE_HINTS
+      : FEMALE_VOICE_HINTS;
   for (const hint of hints) {
     const match = pool.find((v) => v.name && v.name.toLowerCase().includes(hint));
     if (match) return match;
@@ -144,8 +159,8 @@ export function useSpeechSynthesis() {
         } else {
           utterance.lang = 'en-IN';
         }
-        utterance.rate = 1.0;
-        utterance.pitch = interviewer === 'rohan' ? 0.92 : 1.04;
+        utterance.rate = interviewer === 'aryan' ? 1.04 : interviewer === 'rohan' ? 0.98 : 1.0;
+        utterance.pitch = interviewer === 'aryan' ? 0.96 : interviewer === 'rohan' ? 0.9 : 1.04;
 
         utterance.onstart = () => {
           if (speakTokenRef.current !== token) return;

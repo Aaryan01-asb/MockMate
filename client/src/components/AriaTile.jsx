@@ -2,8 +2,9 @@ import React from 'react';
 import { Sparkles } from 'lucide-react';
 
 export default function AriaTile({ isSpeaking, status, interviewer = 'aria' }) {
+  const isAryan = interviewer === 'aryan';
   const isRohan = interviewer === 'rohan';
-  const name = isRohan ? 'Rohan' : 'Aria';
+  const name = isAryan ? 'Aryan' : isRohan ? 'Rohan' : 'Aria';
 
   return (
     <div className="relative rounded-2xl bg-neutral-900 border border-neutral-800 aspect-video w-full flex flex-col items-center justify-center overflow-hidden p-6">
@@ -17,14 +18,18 @@ export default function AriaTile({ isSpeaking, status, interviewer = 'aria' }) {
         )}
         <div
           className={`relative w-24 h-24 rounded-full bg-gradient-to-br ${
-            isRohan
+            isAryan
+              ? 'from-amber-500 via-[#5B5BF6] to-slate-800'
+              : isRohan
               ? 'from-slate-600 via-indigo-600 to-slate-800'
               : 'from-indigo-500 via-violet-500 to-indigo-700'
           } flex items-center justify-center shadow-lg transition-transform duration-300 ${
             isSpeaking ? 'scale-105' : 'scale-100'
           }`}
         >
-          {isRohan ? (
+          {isAryan ? (
+            <span className="text-3xl font-bold text-white tracking-tight">Ar</span>
+          ) : isRohan ? (
             <span className="text-3xl font-bold text-white tracking-tight">R</span>
           ) : (
             <Sparkles className="w-10 h-10 text-white" />

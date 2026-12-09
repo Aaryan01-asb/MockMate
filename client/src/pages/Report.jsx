@@ -31,7 +31,9 @@ function formatTimestamp(sec) {
 
 function getInterviewerName(session) {
   const id = session?.interviewer || session?.setup?.interviewer;
-  return id === 'rohan' ? 'Rohan' : 'Aria';
+  if (id === 'aryan') return 'Aryan';
+  if (id === 'rohan') return 'Rohan';
+  return 'Aria';
 }
 
 function buildPlainTranscript(session) {

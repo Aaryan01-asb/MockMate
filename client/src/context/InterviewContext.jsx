@@ -22,7 +22,9 @@ function loadInitialSetup() {
       ...DEFAULT_SETUP,
       ...parsed,
       category: parsed.category || DEFAULT_SETUP.category,
-      interviewer: parsed.interviewer === 'rohan' ? 'rohan' : 'aria',
+      interviewer: ['aria', 'rohan', 'aryan'].includes(parsed.interviewer)
+        ? parsed.interviewer
+        : 'aria',
       voiceMode: parsed.voiceMode === 'ai' ? 'ai' : 'instant',
     };
   } catch {
