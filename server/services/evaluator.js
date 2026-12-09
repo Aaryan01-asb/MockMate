@@ -1,16 +1,16 @@
 const { generateJson } = require('./gemini');
-const { EVALUATION_SYSTEM_INSTRUCTION, buildEvaluationPrompt } = require('../prompts/evaluationPrompt');
+const { getEvaluationSystemInstruction, buildEvaluationPrompt } = require('../prompts/evaluationPrompt');
 const { parseEvaluationResponse, getFallbackEvaluation } = require('../utils/safeJson');
 
 /**
  * Evaluate a candidate's answer using Gemini, with safe fallback on any failure.
  */
 async function evaluateAnswer(params) {
-  const { category, needNextQuestion = true, followUpAllowed = true } = params;
+  const { category, interviewer = 'aria', needNextQuestion = true, followUpAllowed = true } = params;
   try {
     const userPrompt = buildEvaluationPrompt(params);
     const rawText = await generateJson({
-      systemInstruction: EVALUATION_SYSTEM_INSTRUCTION,
+      systemInstruction: getEvaluationSystemInstruction(interviewer),
       userPrompt,
       temperature: 0.4,
     });

@@ -31,6 +31,8 @@ export default function Lobby() {
   const [micLevel, setMicLevel] = useState(0);
   const [mediaError, setMediaError] = useState(null); // { type, message }
   const speechSupported = getSpeechRecognitionAvailable();
+  const interviewer = setup.interviewer === 'rohan' ? 'rohan' : 'aria';
+  const interviewerName = interviewer === 'rohan' ? 'Rohan' : 'Aria';
 
   const stopAnalyser = useCallback(() => {
     if (rafRef.current) {
@@ -232,6 +234,27 @@ export default function Lobby() {
               <dl className="space-y-4 text-sm">
                 <div>
                   <dt className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Interviewer
+                  </dt>
+                  <dd className="mt-1 flex items-center gap-2 font-medium text-slate-900">
+                    <span
+                      className={`w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center ${
+                        interviewer === 'rohan' ? 'bg-slate-700' : 'bg-indigo-600'
+                      }`}
+                    >
+                      {interviewerName[0]}
+                    </span>
+                    <span>
+                      {interviewerName}{' '}
+                      <span className="text-xs font-normal text-slate-500">
+                        ({interviewer === 'rohan' ? 'Male · Calm & technical' : 'Female · Warm & structured'})
+                      </span>
+                    </span>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wide">
                     Category
                   </dt>
                   <dd className="mt-1 font-medium text-slate-900">{setup.category}</dd>
@@ -280,7 +303,7 @@ export default function Lobby() {
                 <ArrowRight className="w-4 h-4" />
               </button>
               <p className="text-xs text-slate-500 text-center mt-2.5">
-                Aria will greet you and start with “Tell me about yourself.”
+                {interviewerName} will greet you and start with “Tell me about yourself.”
               </p>
             </div>
           </div>

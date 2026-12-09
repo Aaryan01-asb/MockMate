@@ -13,6 +13,7 @@ const evaluateRoute = require('./routes/evaluate');
 const sessionsRoute = require('./routes/sessions');
 const authRoute = require('./routes/auth');
 const historyRoute = require('./routes/history');
+const ttsRoute = require('./routes/tts');
 
 const jwtSecret = process.env.JWT_SECRET;
 if (!jwtSecret || jwtSecret.length < 32) {
@@ -63,6 +64,7 @@ app.use('/api/resume', resumeRoute);
 app.use('/api/questions', questionsRoute);
 app.use('/api/evaluate', evaluateRoute);
 app.use('/api/sessions', sessionsRoute);
+app.use('/api/tts', ttsRoute);
 
 // Global error handler returning { error: "..." }
 app.use((err, req, res, next) => {

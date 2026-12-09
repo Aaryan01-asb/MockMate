@@ -327,6 +327,55 @@ export default function Setup() {
             </div>
           </div>
 
+          {/* Interviewer selector */}
+          <div>
+            <label className="block text-sm font-medium text-slate-800 mb-2">
+              Interviewer
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                {
+                  id: 'aria',
+                  name: 'Aria',
+                  initial: 'A',
+                  subtitle: 'Female — Warm & structured',
+                  avatarClass: 'from-indigo-500 to-violet-600',
+                },
+                {
+                  id: 'rohan',
+                  name: 'Rohan',
+                  initial: 'R',
+                  subtitle: 'Male — Calm & technical',
+                  avatarClass: 'from-slate-700 to-indigo-700',
+                },
+              ].map((person) => {
+                const selected = (setup.interviewer || 'aria') === person.id;
+                return (
+                  <button
+                    key={person.id}
+                    type="button"
+                    onClick={() => updateSetup({ interviewer: person.id })}
+                    className={`flex items-center gap-3.5 p-3.5 rounded-xl border text-left transition-all ${
+                      selected
+                        ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
+                        : 'border-slate-200 bg-white hover:border-slate-300'
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-full bg-gradient-to-br ${person.avatarClass} text-white font-bold text-sm flex items-center justify-center shrink-0`}
+                    >
+                      {person.initial}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900">{person.name}</p>
+                      <p className="text-xs text-slate-600">{person.subtitle}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Tags */}
           <div>
             <label

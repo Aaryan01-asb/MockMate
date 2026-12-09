@@ -13,8 +13,8 @@ router.post('/', async (req, res) => {
       });
     }
 
-    const { category } = parsed.data;
-    const question = getOpeningQuestion(category);
+    const { category, interviewer } = parsed.data;
+    const question = getOpeningQuestion(category, interviewer);
     return res.json({ question });
   } catch (err) {
     // Fallback so opening question never fails

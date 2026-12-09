@@ -1,7 +1,10 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 
-export default function AriaTile({ isSpeaking, status }) {
+export default function AriaTile({ isSpeaking, status, interviewer = 'aria' }) {
+  const isRohan = interviewer === 'rohan';
+  const name = isRohan ? 'Rohan' : 'Aria';
+
   return (
     <div className="relative rounded-2xl bg-neutral-900 border border-neutral-800 aspect-video w-full flex flex-col items-center justify-center overflow-hidden p-6">
       {/* Avatar with pulsing ring when speaking */}
@@ -13,11 +16,19 @@ export default function AriaTile({ isSpeaking, status }) {
           </>
         )}
         <div
-          className={`relative w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-indigo-700 flex items-center justify-center shadow-lg transition-transform duration-300 ${
+          className={`relative w-24 h-24 rounded-full bg-gradient-to-br ${
+            isRohan
+              ? 'from-slate-600 via-indigo-600 to-slate-800'
+              : 'from-indigo-500 via-violet-500 to-indigo-700'
+          } flex items-center justify-center shadow-lg transition-transform duration-300 ${
             isSpeaking ? 'scale-105' : 'scale-100'
           }`}
         >
-          <Sparkles className="w-10 h-10 text-white" />
+          {isRohan ? (
+            <span className="text-3xl font-bold text-white tracking-tight">R</span>
+          ) : (
+            <Sparkles className="w-10 h-10 text-white" />
+          )}
         </div>
       </div>
 
@@ -31,7 +42,7 @@ export default function AriaTile({ isSpeaking, status }) {
 
       {/* Nameplate */}
       <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-neutral-950/80 backdrop-blur text-xs font-medium text-neutral-200 border border-neutral-800">
-        Aria · AI Interviewer
+        {name} · AI Interviewer
       </div>
     </div>
   );

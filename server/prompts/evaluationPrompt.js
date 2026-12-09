@@ -1,11 +1,16 @@
-const { ARIA_SYSTEM_RULES } = require('./questionPrompt');
+const { getInterviewerRules } = require('./questionPrompt');
 
-const EVALUATION_SYSTEM_INSTRUCTION = [
-  'You are a strict but fair interview coach evaluating a spoken answer transcribed by speech recognition.',
-  'Ignore minor transcription errors and filler words when judging content.',
-  'Return ONLY valid JSON matching the required schema. No markdown fences, no extra text.',
-  `When writing nextQuestion, follow Aria's persona: ${ARIA_SYSTEM_RULES}`,
-].join(' ');
+function getEvaluationSystemInstruction(interviewer = 'aria') {
+  const name = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  return [
+    'You are a strict but fair interview coach evaluating a spoken answer transcribed by speech recognition.',
+    'Ignore minor transcription errors and filler words when judging content.',
+    'Return ONLY valid JSON matching the required schema. No markdown fences, no extra text.',
+    `When writing nextQuestion, follow ${name}'s persona: ${getInterviewerRules(interviewer)}`,
+  ].join(' ');
+}
+
+const EVALUATION_SYSTEM_INSTRUCTION = getEvaluationSystemInstruction('aria');
 
 /**
  * Build the user prompt for evaluating an answer and generating the next question.
@@ -78,5 +83,6 @@ ${answer || '(no answer)'}`;
 
 module.exports = {
   EVALUATION_SYSTEM_INSTRUCTION,
+  getEvaluationSystemInstruction,
   buildEvaluationPrompt,
 };

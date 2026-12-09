@@ -82,7 +82,83 @@ async function generateText({ systemInstruction, userPrompt, temperature = 0.8 }
   });
 }
 
+function pcm16ToWavBase64(pcmBase64, sampleRate = 24000) {
+  const pcmBuffer = Buffer.from(pcmBase64, 'base64');
+  const numChannels = 1;
+  const bitsPerSample = 16;
+  const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+  const blockAlign = (numChannels * bitsPerSample) / 8;
+  const dataSize = pcmBuffer.length;
+
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + dataSize, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16); // PCM chunk size
+  header.writeUInt16LE(1, 20); // PCM format
+  header.writeUInt16LE(numChannels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(dataSize, 40);
+
+  return Buffer.concat([header, pcmBuffer]).toString('base64');
+}
+
+/**
+ * Generate spoken audio using Gemini TTS prebuilt voices.
+ * "aria" -> Kore (female), "rohan" -> Puck (male).
+ */
+async function generateSpeech({ text, interviewer = 'aria', timeoutMs = 15000 }) {
+  const ai = getClient();
+  const ttsModel = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
+  const voiceName = interviewer === 'rohan' ? 'Puck' : 'Kore';
+
+  const response = await withTimeout(
+    ai.models.generateContent({
+      model: ttsModel,
+      contents: [{ parts: [{ text: String(text || '').trim() }] }],
+      config: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName },
+          },
+        },
+      },
+    }),
+    timeoutMs
+  );
+
+  const parts = response?.candidates?.[0]?.content?.parts || [];
+  const audioPart = parts.find((p) => p.inlineData?.data);
+  if (!audioPart) {
+    throw new Error('Gemini TTS returned no audio data');
+  }
+
+  const rawMime = audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
+  const rawBase64 = audioPart.inlineData.data;
+
+  if (rawMime.toLowerCase().includes('pcm') || rawMime.toLowerCase().includes('l16')) {
+    const rateMatch = rawMime.match(/rate=(\d+)/i);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+    return {
+      audioBase64: pcm16ToWavBase64(rawBase64, sampleRate),
+      mimeType: 'audio/wav',
+    };
+  }
+
+  return {
+    audioBase64: rawBase64,
+    mimeType: rawMime,
+  };
+}
+
 module.exports = {
   generateJson,
   generateText,
+  generateSpeech,
 };

@@ -14,25 +14,30 @@ import Captions from '../components/Captions';
 import ControlBar from '../components/ControlBar';
 import ConfirmDialog from '../components/ConfirmDialog';
 
-const FALLBACK_OPENING =
-  "Hi, I'm Aria, and I'll be your interviewer today. Let's begin. Tell me about yourself.";
+const getFallbackOpening = (interviewer) => {
+  const name = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  return `Hi, I'm ${name}, and I'll be your interviewer today. Let's begin. Tell me about yourself.`;
+};
 
 const CLOSING_LINE =
   "That's all the time we have. Thank you for your answers. I'm preparing your report now.";
 
-const STATUS_LABELS = {
+const getStatusLabels = (interviewerName) => ({
   INIT: 'Starting...',
   FETCH_FIRST_Q: 'Starting...',
-  ARIA_SPEAKING: 'Aria speaking',
+  ARIA_SPEAKING: `${interviewerName} speaking`,
   LISTENING: 'Listening',
   ANSWER_COMPLETE: 'Thinking',
   CLOSING: 'Closing',
   ENDED: 'Ended',
-};
+});
 
 export default function Meeting() {
   const navigate = useNavigate();
   const { setup, mediaStreamRef, stopMediaStream } = useInterview();
+  const interviewer = setup.interviewer === 'rohan' ? 'rohan' : 'aria';
+  const interviewerName = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const STATUS_LABELS = getStatusLabels(interviewerName);
 
   const [engineState, setEngineState] = useState('INIT');
   const [currentQuestion, setCurrentQuestion] = useState('');
@@ -128,10 +133,12 @@ export default function Meeting() {
     await Promise.allSettled(pendingEvaluationsRef.current);
 
     const payload = {
+      interviewer,
       setup: {
         category: setup.category,
         tags: setup.tags || '',
         durationMin: Number(setup.durationMin) || 7,
+        interviewer,
         resumeText: setup.resumeText,
       },
       turns: turnsRef.current,
@@ -143,6 +150,7 @@ export default function Meeting() {
   }, [
     cancelSpeech,
     getElapsedSec,
+    interviewer,
     setMachineState,
     setup,
     stopCountdown,
@@ -161,13 +169,14 @@ export default function Meeting() {
     setCurrentQuestion(CLOSING_LINE);
 
     speak(CLOSING_LINE, {
+      interviewer,
       onEnd: () => {
         if (!endedRef.current) {
           finishInterviewRef.current?.();
         }
       },
     });
-  }, [setMachineState, speak, stopListening]);
+  }, [interviewer, setMachineState, speak, stopListening]);
 
   const speakQuestionAndListen = useCallback(
     (questionText, isFollowUp) => {
@@ -184,6 +193,7 @@ export default function Meeting() {
       setMachineState('ARIA_SPEAKING');
 
       speak(questionText, {
+        interviewer,
         onEnd: () => {
           if (endedRef.current) return;
           if (getSecondsRemaining() <= 45) {
@@ -199,6 +209,7 @@ export default function Meeting() {
     [
       getElapsedSec,
       getSecondsRemaining,
+      interviewer,
       resetTranscript,
       setMachineState,
       speak,
@@ -246,6 +257,7 @@ export default function Meeting() {
         resumeText: setup.resumeText,
         category: setup.category,
         tags: setup.tags || '',
+        interviewer,
         question: questionAsked,
         answer: text,
         isFollowUp,
@@ -274,7 +286,7 @@ export default function Meeting() {
       pendingEvaluationsRef.current.push(evalPromise);
       return evalPromise;
     },
-    [getSecondsRemaining, setup]
+    [getSecondsRemaining, interviewer, setup]
   );
 
   const handleAnswerComplete = useCallback(
@@ -329,6 +341,7 @@ export default function Meeting() {
       if (endedRef.current || engineStateRef.current !== 'LISTENING') return;
       stopListening();
       speak('Take your time. Would you like me to repeat the question?', {
+        interviewer,
         onEnd: () => {
           if (!endedRef.current && engineStateRef.current === 'LISTENING') {
             startListening({ reset: false });
@@ -400,13 +413,14 @@ export default function Meeting() {
 
     async function begin() {
       setMachineState('FETCH_FIRST_Q');
-      let opening = FALLBACK_OPENING;
+      let opening = getFallbackOpening(interviewer);
       try {
         const res = await getOpeningQuestion({
           resumeText: setup.resumeText,
           category: setup.category,
           tags: setup.tags || '',
           durationMin: Number(setup.durationMin) || 7,
+          interviewer,
         });
         if (res?.question) opening = res.question;
       } catch {
@@ -539,18 +553,22 @@ export default function Meeting() {
           ) : engineState === 'ANSWER_COMPLETE' ? (
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 text-sm font-semibold animate-pulse">
               <span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />
-              <span>Aria is thinking — Stand by</span>
+              <span>{interviewerName} is thinking — Stand by</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-sm font-semibold">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-              <span>Aria is speaking — Stand by</span>
+              <span>{interviewerName} is speaking — Stand by</span>
             </div>
           )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <AriaTile isSpeaking={isSpeaking} status={STATUS_LABELS[engineState]} />
+          <AriaTile
+            isSpeaking={isSpeaking}
+            status={STATUS_LABELS[engineState]}
+            interviewer={interviewer}
+          />
           <WebcamTile
             stream={stream}
             cameraOn={cameraOn}
@@ -562,6 +580,7 @@ export default function Meeting() {
 
         <Captions
           visible={captionsOn}
+          interviewerName={interviewerName}
           question={currentQuestion}
           finalTranscript={finalTranscript}
           interimTranscript={interimTranscript}

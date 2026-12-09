@@ -6,6 +6,7 @@ const DEFAULT_SETUP = {
   category: 'Software Engineering',
   tags: '',
   durationMin: 7,
+  interviewer: 'aria',
   resumeText: '',
   resumeFileName: '',
   resumeChars: 0,
@@ -20,6 +21,7 @@ function loadInitialSetup() {
       ...DEFAULT_SETUP,
       ...parsed,
       category: parsed.category || DEFAULT_SETUP.category,
+      interviewer: parsed.interviewer === 'rohan' ? 'rohan' : 'aria',
     };
   } catch {
     return DEFAULT_SETUP;

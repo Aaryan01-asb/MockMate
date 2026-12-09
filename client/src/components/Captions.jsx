@@ -3,6 +3,7 @@ import { Send } from 'lucide-react';
 
 export default function Captions({
   visible,
+  interviewerName = 'Aria',
   question,
   finalTranscript,
   interimTranscript,
@@ -26,12 +27,16 @@ export default function Captions({
       {visible && (
         <div className="rounded-xl bg-neutral-900/90 border border-neutral-800 px-5 py-4 space-y-2">
           <div className="text-sm text-indigo-300 font-medium">
-            <span className="text-xs uppercase tracking-wider text-indigo-400 mr-2">Aria:</span>
+            <span className="text-xs uppercase tracking-wider text-indigo-400 mr-2">
+              {interviewerName}:
+            </span>
             {question || '...'}
           </div>
 
           {isThinking ? (
-            <div className="text-sm text-neutral-400 italic">Aria is thinking...</div>
+            <div className="text-sm text-neutral-400 italic">
+              {interviewerName} is thinking...
+            </div>
           ) : (
             <div className="text-sm min-h-[1.25rem]">
               <span className="text-xs uppercase tracking-wider text-neutral-500 mr-2">You:</span>

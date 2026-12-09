@@ -62,13 +62,29 @@ export async function uploadResume(file) {
   return parseResponse(res);
 }
 
-export async function getOpeningQuestion({ resumeText, category, tags, durationMin }) {
+export async function getOpeningQuestion({ resumeText, category, tags, durationMin, interviewer = 'aria' }) {
   const res = await authFetch(`${API_URL}/api/questions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ resumeText, category, tags, durationMin }),
+    body: JSON.stringify({ resumeText, category, tags, durationMin, interviewer }),
   });
   return parseResponse(res);
+}
+
+export async function synthesizeSpeech({ text, interviewer = 'aria' }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 16000);
+  try {
+    const res = await authFetch(`${API_URL}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, interviewer }),
+      signal: controller.signal,
+    });
+    return parseResponse(res);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function evaluateTurn(payload) {

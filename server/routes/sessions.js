@@ -22,8 +22,10 @@ router.post('/', optionalAuth, async (req, res, next) => {
     }
 
     const { setup, turns, totalDurationSec } = parsed.data;
+    const interviewer = setup.interviewer || parsed.data.interviewer || 'aria';
     const sanitizedSetup = {
       ...setup,
+      interviewer,
       resumeText: setup.resumeText.slice(0, 12000),
     };
 
@@ -37,6 +39,7 @@ router.post('/', optionalAuth, async (req, res, next) => {
     await Session.create({
       userId: req.userId || null,
       sessionId,
+      interviewer,
       setup: sanitizedSetup,
       turns,
       report,

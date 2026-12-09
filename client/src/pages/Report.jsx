@@ -29,10 +29,17 @@ function formatTimestamp(sec) {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+function getInterviewerName(session) {
+  const id = session?.interviewer || session?.setup?.interviewer;
+  return id === 'rohan' ? 'Rohan' : 'Aria';
+}
+
 function buildPlainTranscript(session) {
   const turns = session?.turns || [];
+  const interviewerName = getInterviewerName(session);
   const header = [
     `MockMate · AI Interview Coach Transcript`,
+    `Interviewer: ${interviewerName}`,
     `Category: ${session?.setup?.category || 'N/A'}`,
     session?.setup?.tags ? `Tags: ${session.setup.tags}` : null,
     `Date: ${session?.createdAt ? new Date(session.createdAt).toLocaleString() : 'N/A'}`,
@@ -47,7 +54,7 @@ function buildPlainTranscript(session) {
     .map((t) => {
       const time = formatTimestamp(t.startedAtSec);
       const ans = t.answer && t.answer.trim() ? t.answer.trim() : '(no answer)';
-      return `[${time}] Aria: ${t.question}\n[${time}] You: ${ans}\n`;
+      return `[${time}] ${interviewerName}: ${t.question}\n[${time}] You: ${ans}\n`;
     })
     .join('\n');
 
@@ -243,7 +250,8 @@ export default function Report() {
                 Overall Readiness
               </span>
               <span className="text-xs text-slate-500">
-                {session?.setup?.category} · {session?.setup?.durationMin} min
+                {getInterviewerName(session)} · {session?.setup?.category} ·{' '}
+                {session?.setup?.durationMin} min
               </span>
             </div>
             <h1 className="text-2xl font-bold text-slate-900 mb-2">Interview Coaching Report</h1>
@@ -343,7 +351,8 @@ export default function Report() {
                           {formatTimestamp(t.startedAtSec)}
                         </span>
                         <p className="text-slate-900">
-                          <strong className="text-indigo-600">Aria:</strong> {t.question}
+                          <strong className="text-indigo-600">{getInterviewerName(session)}:</strong>{' '}
+                          {t.question}
                         </p>
                       </div>
                       <div className="flex items-start gap-2.5">
