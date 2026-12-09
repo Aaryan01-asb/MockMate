@@ -332,7 +332,7 @@ export default function Setup() {
             <label className="block text-sm font-medium text-slate-800 mb-2">
               Interviewer
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {[
                 {
                   id: 'aria',
@@ -340,6 +340,7 @@ export default function Setup() {
                   initial: 'A',
                   subtitle: 'Female — Warm & structured',
                   avatarClass: 'from-indigo-500 to-violet-600',
+                  comingSoon: false,
                 },
                 {
                   id: 'rohan',
@@ -347,29 +348,95 @@ export default function Setup() {
                   initial: 'R',
                   subtitle: 'Male — Calm & technical',
                   avatarClass: 'from-slate-700 to-indigo-700',
+                  comingSoon: false,
+                },
+                {
+                  id: 'aryan',
+                  name: 'Aryan',
+                  initial: 'Ar',
+                  subtitle: 'Custom Voice · Google AI Studio',
+                  avatarClass: 'from-slate-400 to-slate-500',
+                  comingSoon: true,
                 },
               ].map((person) => {
-                const selected = (setup.interviewer || 'aria') === person.id;
+                const selected = !person.comingSoon && (setup.interviewer || 'aria') === person.id;
                 return (
                   <button
                     key={person.id}
                     type="button"
-                    onClick={() => updateSetup({ interviewer: person.id })}
-                    className={`flex items-center gap-3.5 p-3.5 rounded-xl border text-left transition-all ${
+                    disabled={person.comingSoon}
+                    onClick={() => {
+                      if (!person.comingSoon) {
+                        updateSetup({ interviewer: person.id });
+                      }
+                    }}
+                    className={`relative flex flex-col justify-between p-3.5 rounded-xl border text-left transition-all ${
+                      person.comingSoon
+                        ? 'border-slate-200 bg-slate-50 opacity-70 cursor-not-allowed'
+                        : selected
+                        ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
+                        : 'border-slate-200 bg-white hover:border-slate-300'
+                    }`}
+                  >
+                    {person.comingSoon && (
+                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                        Coming Soon
+                      </span>
+                    )}
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-full bg-gradient-to-br ${person.avatarClass} text-white font-bold text-sm flex items-center justify-center shrink-0`}
+                      >
+                        {person.initial}
+                      </div>
+                      <div className="min-w-0 pr-14 md:pr-0">
+                        <p className="text-sm font-semibold text-slate-900">{person.name}</p>
+                        <p className="text-xs text-slate-600">{person.subtitle}</p>
+                      </div>
+                    </div>
+                    {person.comingSoon && (
+                      <p className="text-[11px] text-slate-500 italic mt-2">
+                        Custom cloned AI voice launching soon.
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Voice Mode selector */}
+          <div>
+            <label className="block text-sm font-medium text-slate-800 mb-2">
+              Voice Mode
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                {
+                  id: 'instant',
+                  title: 'Instant Voice (Recommended)',
+                  desc: '0ms delay · Browser speech',
+                },
+                {
+                  id: 'ai',
+                  title: 'AI Voice (Gemini TTS)',
+                  desc: 'Studio voice · Parallel fetch',
+                },
+              ].map((opt) => {
+                const selected = (setup.voiceMode || 'instant') === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => updateSetup({ voiceMode: opt.id })}
+                    className={`p-3 rounded-xl border text-left transition-all ${
                       selected
                         ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
-                    <div
-                      className={`w-10 h-10 rounded-full bg-gradient-to-br ${person.avatarClass} text-white font-bold text-sm flex items-center justify-center shrink-0`}
-                    >
-                      {person.initial}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-900">{person.name}</p>
-                      <p className="text-xs text-slate-600">{person.subtitle}</p>
-                    </div>
+                    <p className="text-sm font-semibold text-slate-900">{opt.title}</p>
+                    <p className="text-xs text-slate-600 mt-0.5">{opt.desc}</p>
                   </button>
                 );
               })}

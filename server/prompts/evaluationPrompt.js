@@ -26,8 +26,8 @@ function buildEvaluationPrompt({
   needNextQuestion = true,
   secondsRemaining = 300,
 }) {
-  const trimmedResume = (resumeText || '').slice(0, 6000);
-  const recentHistory = Array.isArray(history) ? history.slice(-4) : [];
+  const trimmedResume = (resumeText || '').slice(0, 1200);
+  const recentHistory = Array.isArray(history) ? history.slice(-6) : [];
   const isFirstTurn = recentHistory.length === 0 && /tell me about yourself/i.test(question);
 
   const historyText =
@@ -40,10 +40,10 @@ function buildEvaluationPrompt({
   return `Evaluate the candidate's spoken answer and return JSON with this exact schema:
 {
   "scores": { "relevance": 0-10, "technical": 0-10, "clarity": 0-10, "communication": 0-10 },
-  "strengths": ["max 2 short strings"],
-  "weaknesses": ["max 2 short strings"],
-  "improvedAnswer": "a better version of the candidate's answer in first person, 40-90 words, spoken style",
-  "nextQuestion": "string or null",
+  "strengths": ["1 short phrase"],
+  "weaknesses": ["1 short phrase"],
+  "improvedAnswer": "a concise better answer in first person, 25-45 words, spoken style",
+  "nextQuestion": "1-2 crisp conversational sentences or null",
   "nextIsFollowUp": true or false
 }
 

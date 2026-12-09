@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const mongoose = require('mongoose');
 const pdfParse = require('pdf-parse/lib/pdf-parse.js');
-const { generateJson } = require('../services/gemini');
+const { generateJson, extractPdfTextWithGemini } = require('../services/gemini');
 const { buildAtsPrompt } = require('../prompts/atsPrompt');
 const { buildImprovePrompt } = require('../prompts/improvePrompt');
 const { parseAtsResponse, parseImproveResponse } = require('../utils/safeJson');
@@ -27,23 +27,43 @@ const upload = multer({
   },
 });
 
+async function extractResumeTextFromPdf(buffer) {
+  let cleanedText = '';
+  try {
+    const parsed = await pdfParse(buffer);
+    cleanedText = (parsed.text || '').replace(/\s+/g, ' ').trim();
+  } catch {
+    cleanedText = '';
+  }
+
+  if (cleanedText.length >= 30) {
+    return cleanedText.slice(0, 12000);
+  }
+
+  // Fallback to Gemini multimodal PDF extraction for malformed/scanned PDFs
+  try {
+    const geminiText = await extractPdfTextWithGemini(buffer);
+    if (geminiText && geminiText.length >= 30) {
+      return geminiText.slice(0, 12000);
+    }
+  } catch {
+    // Fall through to user-friendly 422 error
+  }
+
+  const err = new Error(
+    'Could not read this PDF. Try re-saving it or pasting your resume text instead.'
+  );
+  err.status = 422;
+  throw err;
+}
+
 router.post('/', upload.single('file'), async (req, res, next) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'No PDF file uploaded.' });
     }
 
-    const parsed = await pdfParse(req.file.buffer);
-    const cleanedText = (parsed.text || '').replace(/\s+/g, ' ').trim();
-
-    if (cleanedText.length < 100) {
-      return res.status(422).json({
-        error:
-          'Could not read text from this PDF. It may be a scanned image. Please paste your resume text instead.',
-      });
-    }
-
-    const truncated = cleanedText.slice(0, 12000);
+    const truncated = await extractResumeTextFromPdf(req.file.buffer);
     return res.json({
       text: truncated,
       chars: truncated.length,
@@ -58,15 +78,7 @@ router.post('/ats-analyze', optionalAuth, upload.single('file'), async (req, res
     let resumeText = '';
 
     if (req.file) {
-      const parsed = await pdfParse(req.file.buffer);
-      const cleanedText = (parsed.text || '').replace(/\s+/g, ' ').trim();
-      if (cleanedText.length < 100) {
-        return res.status(422).json({
-          error:
-            'Could not read text from this PDF. It may be a scanned image. Please paste your resume text instead.',
-        });
-      }
-      resumeText = cleanedText.slice(0, 12000);
+      resumeText = await extractResumeTextFromPdf(req.file.buffer);
     } else {
       resumeText = String(req.body?.resumeText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
       if (!resumeText) {
@@ -127,15 +139,7 @@ router.post('/improve', optionalAuth, upload.single('file'), async (req, res, ne
     let resumeText = '';
 
     if (req.file) {
-      const parsed = await pdfParse(req.file.buffer);
-      const cleanedText = (parsed.text || '').replace(/\s+/g, ' ').trim();
-      if (cleanedText.length < 100) {
-        return res.status(422).json({
-          error:
-            'Could not read text from this PDF. It may be a scanned image. Please paste your resume text instead.',
-        });
-      }
-      resumeText = cleanedText.slice(0, 12000);
+      resumeText = await extractResumeTextFromPdf(req.file.buffer);
     } else {
       resumeText = String(req.body?.resumeText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
       if (!resumeText) {

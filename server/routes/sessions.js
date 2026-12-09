@@ -36,6 +36,7 @@ router.post('/', optionalAuth, async (req, res, next) => {
     });
 
     const sessionId = crypto.randomUUID();
+    const t0 = Date.now();
     await Session.create({
       userId: req.userId || null,
       sessionId,
@@ -44,6 +45,7 @@ router.post('/', optionalAuth, async (req, res, next) => {
       turns,
       report,
     });
+    console.log(`[sessions] db_ms=${Date.now() - t0}`);
 
     return res.status(201).json({ sessionId });
   } catch (err) {

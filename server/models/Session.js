@@ -50,13 +50,13 @@ const timelineEventSchema = new mongoose.Schema(
 const sessionSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, index: true },
   sessionId: { type: String, unique: true, required: true, index: true },
-  interviewer: { type: String, enum: ['aria', 'rohan'], default: 'aria' },
+  interviewer: { type: String, enum: ['aria', 'rohan', 'aryan'], default: 'aria' },
   createdAt: { type: Date, default: Date.now },
   setup: {
     category: { type: String, required: true },
     tags: { type: String, default: '' },
     durationMin: { type: Number, required: true },
-    interviewer: { type: String, enum: ['aria', 'rohan'], default: 'aria' },
+    interviewer: { type: String, enum: ['aria', 'rohan', 'aryan'], default: 'aria' },
     resumeText: { type: String, required: true, maxlength: 12000 },
   },
   turns: { type: [turnSchema], default: [] },

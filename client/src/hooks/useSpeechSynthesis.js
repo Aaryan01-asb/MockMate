@@ -175,7 +175,7 @@ export function useSpeechSynthesis() {
   );
 
   const speak = useCallback(
-    async (text, { interviewer = 'aria', onStart, onEnd } = {}) => {
+    async (text, { interviewer = 'aria', voiceMode = 'instant', onStart, onEnd } = {}) => {
       const token = ++speakTokenRef.current;
       stopAudioElement();
       if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -187,6 +187,12 @@ export function useSpeechSynthesis() {
         setIsSpeaking(false);
         onStart?.();
         onEnd?.();
+        return;
+      }
+
+      // Instant Voice: 0ms TTS delay using browser speechSynthesis
+      if (voiceMode !== 'ai') {
+        speakWithBrowserFallback(cleaned, token, interviewer, { onStart, onEnd });
         return;
       }
 

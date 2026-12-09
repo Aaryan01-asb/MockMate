@@ -44,19 +44,29 @@ async function generateJson({
   temperature = 0.4,
   timeoutMs = TIMEOUT_MS,
   model: modelOverride,
+  maxOutputTokens,
+  thinkingBudget,
 }) {
   const ai = getClient();
   const model = modelOverride || getModelName();
+
+  const config = {
+    systemInstruction,
+    temperature,
+    responseMimeType: 'application/json',
+  };
+  if (typeof maxOutputTokens === 'number') {
+    config.maxOutputTokens = maxOutputTokens;
+  }
+  if (typeof thinkingBudget === 'number') {
+    config.thinkingConfig = { thinkingBudget };
+  }
 
   return callWithRetry(async () => {
     const response = await ai.models.generateContent({
       model,
       contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature,
-        responseMimeType: 'application/json',
-      },
+      config,
     });
     return response.text;
   }, timeoutMs);
@@ -115,7 +125,16 @@ function pcm16ToWavBase64(pcmBase64, sampleRate = 24000) {
 async function generateSpeech({ text, interviewer = 'aria', timeoutMs = 15000 }) {
   const ai = getClient();
   const ttsModel = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
-  const voiceName = interviewer === 'rohan' ? 'Puck' : 'Kore';
+  const voiceName =
+    interviewer === 'aryan'
+      ? process.env.ARYAN_VOICE_ID
+      : interviewer === 'rohan'
+      ? 'Puck'
+      : 'Kore';
+
+  if (!voiceName) {
+    throw new Error('Voice ID is not configured');
+  }
 
   const response = await withTimeout(
     ai.models.generateContent({
@@ -157,8 +176,42 @@ async function generateSpeech({ text, interviewer = 'aria', timeoutMs = 15000 })
   };
 }
 
+/**
+ * Extract plain text from a raw PDF buffer using Gemini inlineData as a fallback
+ * when pdf-parse fails (e.g. bad XRef entry) or encounters a scanned PDF.
+ */
+async function extractPdfTextWithGemini(buffer, { timeoutMs = 45000 } = {}) {
+  const ai = getClient();
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+  const response = await withTimeout(
+    ai.models.generateContent({
+      model,
+      contents: [
+        {
+          parts: [
+            {
+              inlineData: {
+                mimeType: 'application/pdf',
+                data: buffer.toString('base64'),
+              },
+            },
+            {
+              text: 'Extract all plain text from this resume PDF cleanly in reading order. Return only the extracted plain text with no markdown fences or commentary.',
+            },
+          ],
+        },
+      ],
+    }),
+    timeoutMs
+  );
+
+  return (response?.text || '').replace(/\s+/g, ' ').trim();
+}
+
 module.exports = {
   generateJson,
   generateText,
   generateSpeech,
+  extractPdfTextWithGemini,
 };

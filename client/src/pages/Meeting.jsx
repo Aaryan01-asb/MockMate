@@ -34,9 +34,10 @@ const getStatusLabels = (interviewerName) => ({
 
 export default function Meeting() {
   const navigate = useNavigate();
-  const { setup, mediaStreamRef, stopMediaStream } = useInterview();
+  const { setup, updateSetup, mediaStreamRef, stopMediaStream } = useInterview();
   const interviewer = setup.interviewer === 'rohan' ? 'rohan' : 'aria';
   const interviewerName = interviewer === 'rohan' ? 'Rohan' : 'Aria';
+  const voiceMode = setup.voiceMode === 'ai' ? 'ai' : 'instant';
   const STATUS_LABELS = getStatusLabels(interviewerName);
 
   const [engineState, setEngineState] = useState('INIT');
@@ -170,13 +171,14 @@ export default function Meeting() {
 
     speak(CLOSING_LINE, {
       interviewer,
+      voiceMode,
       onEnd: () => {
         if (!endedRef.current) {
           finishInterviewRef.current?.();
         }
       },
     });
-  }, [interviewer, setMachineState, speak, stopListening]);
+  }, [interviewer, setMachineState, speak, stopListening, voiceMode]);
 
   const speakQuestionAndListen = useCallback(
     (questionText, isFollowUp) => {
@@ -194,6 +196,7 @@ export default function Meeting() {
 
       speak(questionText, {
         interviewer,
+        voiceMode,
         onEnd: () => {
           if (endedRef.current) return;
           if (getSecondsRemaining() <= 45) {
@@ -215,6 +218,7 @@ export default function Meeting() {
       speak,
       startClosing,
       startListening,
+      voiceMode,
     ]
   );
 
@@ -342,6 +346,7 @@ export default function Meeting() {
       stopListening();
       speak('Take your time. Would you like me to repeat the question?', {
         interviewer,
+        voiceMode,
         onEnd: () => {
           if (!endedRef.current && engineStateRef.current === 'LISTENING') {
             startListening({ reset: false });
@@ -527,7 +532,15 @@ export default function Meeting() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => updateSetup({ voiceMode: voiceMode === 'instant' ? 'ai' : 'instant' })}
+            title="Switch between Instant Browser Voice and Gemini AI Voice"
+            className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-neutral-700"
+          >
+            {voiceMode === 'instant' ? '⚡ Instant Voice' : '✨ AI Voice'}
+          </button>
           <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-neutral-900 border border-neutral-800 text-indigo-300">
             {STATUS_LABELS[engineState] || engineState}
           </span>

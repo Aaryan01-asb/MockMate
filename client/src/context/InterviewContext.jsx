@@ -7,6 +7,7 @@ const DEFAULT_SETUP = {
   tags: '',
   durationMin: 7,
   interviewer: 'aria',
+  voiceMode: 'instant',
   resumeText: '',
   resumeFileName: '',
   resumeChars: 0,
@@ -22,6 +23,7 @@ function loadInitialSetup() {
       ...parsed,
       category: parsed.category || DEFAULT_SETUP.category,
       interviewer: parsed.interviewer === 'rohan' ? 'rohan' : 'aria',
+      voiceMode: parsed.voiceMode === 'ai' ? 'ai' : 'instant',
     };
   } catch {
     return DEFAULT_SETUP;

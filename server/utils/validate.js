@@ -1,6 +1,6 @@
 const { z } = require('zod');
 
-const interviewerEnum = z.enum(['aria', 'rohan']).optional().default('aria');
+const interviewerEnum = z.enum(['aria', 'rohan', 'aryan']).optional().default('aria');
 
 const questionsSchema = z.object({
   resumeText: z.string().min(1, 'resumeText is required'),
