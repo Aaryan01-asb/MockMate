@@ -13,6 +13,7 @@ import {
   Upload,
   Video,
 } from 'lucide-react';
+import Navbar from '../components/Navbar';
 
 const STEPS = [
   {
@@ -63,37 +64,7 @@ const FEATURES = [
 export default function Landing() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Header */}
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
-              M
-            </div>
-            <div>
-              <span className="font-semibold text-slate-900 tracking-tight">MockMate</span>
-              <span className="hidden sm:inline text-xs text-slate-500 ml-2">
-                AI Interview Coach
-              </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <Link
-              to="/resume-ats"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors"
-            >
-              ATS & 20 Questions
-            </Link>
-            <Link
-              to="/setup"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition-colors"
-            >
-              Start Interview
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero */}
       <main className="flex-1">

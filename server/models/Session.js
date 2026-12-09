@@ -48,6 +48,7 @@ const timelineEventSchema = new mongoose.Schema(
 );
 
 const sessionSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, index: true },
   sessionId: { type: String, unique: true, required: true, index: true },
   createdAt: { type: Date, default: Date.now },
   setup: {

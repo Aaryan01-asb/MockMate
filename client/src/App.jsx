@@ -6,6 +6,8 @@ import Lobby from './pages/Lobby';
 import Meeting from './pages/Meeting';
 import Report from './pages/Report';
 import ResumeATS from './pages/ResumeATS';
+import Login from './pages/Login';
+import History from './pages/History';
 import { useInterview } from './context/InterviewContext';
 import { checkHealth } from './services/api';
 
@@ -28,6 +30,8 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/setup" element={<Setup />} />
       <Route path="/resume-ats" element={<ResumeATS />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/history" element={<History />} />
       <Route
         path="/lobby"
         element={

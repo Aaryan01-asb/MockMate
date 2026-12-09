@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Copy,
@@ -10,9 +11,12 @@ import {
   FileText,
   Home,
   Link2,
+  LogIn,
   RefreshCw,
 } from 'lucide-react';
-import { getSession } from '../services/api';
+import { claimSession, getSession } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+import Navbar from '../components/Navbar';
 import ScoreRadar from '../components/ScoreRadar';
 import ConfidenceGauge from '../components/ConfidenceGauge';
 import AnswerCard from '../components/AnswerCard';
@@ -52,12 +56,14 @@ function buildPlainTranscript(session) {
 
 export default function Report() {
   const { id } = useParams();
+  const { isAuthenticated } = useAuth();
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null); // { status, message }
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [copiedTranscript, setCopiedTranscript] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [claimed, setClaimed] = useState(false);
 
   const loadSession = useCallback(async () => {
     setLoading(true);
@@ -78,6 +84,14 @@ export default function Report() {
   useEffect(() => {
     loadSession();
   }, [loadSession]);
+
+  useEffect(() => {
+    if (isAuthenticated && session?.isGuestSession && !claimed) {
+      claimSession(id)
+        .then(() => setClaimed(true))
+        .catch(() => {});
+    }
+  }, [isAuthenticated, session, claimed, id]);
 
   const plainTranscript = useMemo(() => buildPlainTranscript(session), [session]);
 
@@ -174,8 +188,32 @@ export default function Report() {
   const offset = circumference - (overall / 100) * circumference;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 py-8 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto space-y-6">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <Navbar />
+      <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+        {/* Guest claim / Saved status bar */}
+        {session?.isGuestSession && !isAuthenticated && (
+          <div className="bg-indigo-50 border border-indigo-200 rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm text-indigo-900">
+              Want to keep this report in your History?
+            </p>
+            <Link
+              to={`/login?redirect=${encodeURIComponent(`/report/${id}`)}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 self-start sm:self-auto"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Log in to save this report
+            </Link>
+          </div>
+        )}
+
+        {(claimed || session?.isOwner) && (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3 flex items-center gap-2 text-sm text-emerald-800 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Saved to your account</span>
+          </div>
+        )}
+
         {/* 1. Header: Overall Readiness Score & Summary */}
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
           <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">

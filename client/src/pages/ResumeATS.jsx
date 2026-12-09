@@ -18,7 +18,8 @@ import {
   UploadCloud,
   Wrench,
 } from 'lucide-react';
-import { analyzeResumeAts } from '../services/api';
+import { analyzeResumeAts, improveResume } from '../services/api';
+import Navbar from '../components/Navbar';
 
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
 const CATEGORIES = [
@@ -66,6 +67,10 @@ export default function ResumeATS() {
   const [expandedHints, setExpandedHints] = useState({});
   const [copiedAll, setCopiedAll] = useState(false);
 
+  const [improving, setImproving] = useState(false);
+  const [improveError, setImproveError] = useState('');
+  const [improveResult, setImproveResult] = useState(null);
+
   const canAnalyze =
     !loading && (mode === 'upload' ? Boolean(selectedFile) : resumeText.trim().length > 0);
 
@@ -99,6 +104,8 @@ export default function ResumeATS() {
     setLoading(true);
     setExpandedHints({});
     setActiveCategory('All');
+    setImproveResult(null);
+    setImproveError('');
 
     try {
       const data = await analyzeResumeAts({
@@ -111,6 +118,26 @@ export default function ResumeATS() {
       setError(err.message || 'Failed to analyze resume. Please try again.');
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleImproveResume() {
+    if (!result || improving) return;
+    setImproving(true);
+    setImproveError('');
+    try {
+      const data = await improveResume({
+        resumeText: result.resumeText || resumeText,
+        targetRole,
+        missingKeywords: result.missingKeywords || [],
+        improvements: result.improvements || [],
+        analysisId: result.analysisId || null,
+      });
+      setImproveResult(data);
+    } catch (err) {
+      setImproveError(err.message || 'Failed to generate resume improvements.');
+    } finally {
+      setImproving(false);
     }
   }
 
@@ -160,36 +187,7 @@ export default function ResumeATS() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Navbar */}
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">Home</span>
-            </Link>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-                M
-              </div>
-              <span className="font-semibold text-slate-900 text-sm sm:text-base">
-                ATS & 20 Questions
-              </span>
-            </div>
-          </div>
-
-          <Link
-            to="/setup"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition-colors"
-          >
-            Start Live Interview
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Input Form Card */}
@@ -481,6 +479,79 @@ export default function ResumeATS() {
                   ))}
                 </div>
               </div>
+            </section>
+
+            {/* Improve My Resume with AI */}
+            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">AI Resume Rewriter</h2>
+                  <p className="text-xs text-slate-500">
+                    Rewrite weak bullets into measurable, ATS-friendly statements tailored to your target role.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={improving}
+                  onClick={handleImproveResume}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50 self-start sm:self-auto"
+                >
+                  {improving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Improving resume...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4" />
+                      Improve my resume with AI
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {improveError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 flex items-start gap-2 text-xs text-rose-700">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{improveError}</span>
+                </div>
+              )}
+
+              {improveResult && (
+                <div className="space-y-4 pt-2 border-t border-slate-200">
+                  {improveResult.headlineSummary && (
+                    <div className="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-1">
+                        Suggested Summary
+                      </p>
+                      <p className="text-sm text-slate-800 leading-relaxed">
+                        {improveResult.headlineSummary}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="space-y-3">
+                    {(improveResult.rewrittenBullets || []).map((b, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"
+                      >
+                        {b.original && (
+                          <p className="text-xs text-slate-500">
+                            <strong className="text-slate-700">Original:</strong> {b.original}
+                          </p>
+                        )}
+                        <p className="text-sm text-slate-900 font-medium">
+                          <strong className="text-emerald-700">Improved:</strong> {b.improved}
+                        </p>
+                        {b.impactNote && (
+                          <p className="text-xs text-indigo-600">{b.impactNote}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* 20 Tailored Resume Questions */}

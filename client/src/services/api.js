@@ -1,4 +1,34 @@
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+const TOKEN_KEY = 'mockmate_auth_token';
+
+export function getStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredToken(token) {
+  try {
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function authFetch(url, options = {}) {
+  const token = getStoredToken();
+  const headers = new Headers(options.headers || {});
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  return fetch(url, { ...options, headers });
+}
 
 async function parseResponse(res) {
   const text = await res.text();
@@ -18,14 +48,14 @@ async function parseResponse(res) {
 }
 
 export async function checkHealth() {
-  const res = await fetch(`${API_URL}/api/health`);
+  const res = await authFetch(`${API_URL}/api/health`);
   return parseResponse(res);
 }
 
 export async function uploadResume(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const res = await fetch(`${API_URL}/api/resume`, {
+  const res = await authFetch(`${API_URL}/api/resume`, {
     method: 'POST',
     body: formData,
   });
@@ -33,7 +63,7 @@ export async function uploadResume(file) {
 }
 
 export async function getOpeningQuestion({ resumeText, category, tags, durationMin }) {
-  const res = await fetch(`${API_URL}/api/questions`, {
+  const res = await authFetch(`${API_URL}/api/questions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ resumeText, category, tags, durationMin }),
@@ -42,7 +72,7 @@ export async function getOpeningQuestion({ resumeText, category, tags, durationM
 }
 
 export async function evaluateTurn(payload) {
-  const res = await fetch(`${API_URL}/api/evaluate`, {
+  const res = await authFetch(`${API_URL}/api/evaluate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -51,7 +81,7 @@ export async function evaluateTurn(payload) {
 }
 
 export async function saveSession(payload) {
-  const res = await fetch(`${API_URL}/api/sessions`, {
+  const res = await authFetch(`${API_URL}/api/sessions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -60,7 +90,21 @@ export async function saveSession(payload) {
 }
 
 export async function getSession(sessionId) {
-  const res = await fetch(`${API_URL}/api/sessions/${encodeURIComponent(sessionId)}`);
+  const res = await authFetch(`${API_URL}/api/sessions/${encodeURIComponent(sessionId)}`);
+  return parseResponse(res);
+}
+
+export async function claimSession(sessionId) {
+  const res = await authFetch(`${API_URL}/api/sessions/${encodeURIComponent(sessionId)}/claim`, {
+    method: 'POST',
+  });
+  return parseResponse(res);
+}
+
+export async function deleteSession(sessionId) {
+  const res = await authFetch(`${API_URL}/api/sessions/${encodeURIComponent(sessionId)}`, {
+    method: 'DELETE',
+  });
   return parseResponse(res);
 }
 
@@ -69,17 +113,85 @@ export async function analyzeResumeAts({ file, resumeText, targetRole }) {
     const formData = new FormData();
     formData.append('file', file);
     if (targetRole) formData.append('targetRole', targetRole);
-    const res = await fetch(`${API_URL}/api/resume/ats-analyze`, {
+    const res = await authFetch(`${API_URL}/api/resume/ats-analyze`, {
       method: 'POST',
       body: formData,
     });
     return parseResponse(res);
   }
 
-  const res = await fetch(`${API_URL}/api/resume/ats-analyze`, {
+  const res = await authFetch(`${API_URL}/api/resume/ats-analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ resumeText, targetRole }),
+  });
+  return parseResponse(res);
+}
+
+export async function improveResume({
+  resumeText,
+  targetRole,
+  missingKeywords = [],
+  improvements = [],
+  analysisId = null,
+}) {
+  const res = await authFetch(`${API_URL}/api/resume/improve`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      resumeText,
+      targetRole,
+      missingKeywords,
+      improvements,
+      analysisId,
+    }),
+  });
+  return parseResponse(res);
+}
+
+export async function register({ email, password, name }) {
+  const res = await authFetch(`${API_URL}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password, name }),
+  });
+  return parseResponse(res);
+}
+
+export async function login({ email, password }) {
+  const res = await authFetch(`${API_URL}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+  return parseResponse(res);
+}
+
+export async function getMe() {
+  const res = await authFetch(`${API_URL}/api/auth/me`);
+  return parseResponse(res);
+}
+
+export async function deleteAccount() {
+  const res = await authFetch(`${API_URL}/api/auth/account`, {
+    method: 'DELETE',
+  });
+  return parseResponse(res);
+}
+
+export async function getHistory() {
+  const res = await authFetch(`${API_URL}/api/history`);
+  return parseResponse(res);
+}
+
+export async function getAtsReport(id) {
+  const res = await authFetch(`${API_URL}/api/resume/ats/${encodeURIComponent(id)}`);
+  return parseResponse(res);
+}
+
+export async function deleteAtsReport(id) {
+  const res = await authFetch(`${API_URL}/api/resume/ats/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   });
   return parseResponse(res);
 }

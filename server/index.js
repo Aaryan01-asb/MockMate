@@ -11,6 +11,14 @@ const resumeRoute = require('./routes/resume');
 const questionsRoute = require('./routes/questions');
 const evaluateRoute = require('./routes/evaluate');
 const sessionsRoute = require('./routes/sessions');
+const authRoute = require('./routes/auth');
+const historyRoute = require('./routes/history');
+
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret || jwtSecret.length < 32) {
+  console.error('FATAL: JWT_SECRET must be set in .env and be at least 32 characters long.');
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -30,6 +38,7 @@ app.use(
       }
       return callback(new Error('Not allowed by CORS'));
     },
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 
@@ -48,6 +57,8 @@ app.use('/api', apiLimiter);
 
 // Routes
 app.use('/api/health', healthRoute);
+app.use('/api/auth', authRoute);
+app.use('/api/history', historyRoute);
 app.use('/api/resume', resumeRoute);
 app.use('/api/questions', questionsRoute);
 app.use('/api/evaluate', evaluateRoute);

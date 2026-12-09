@@ -253,10 +253,75 @@ function parseAtsResponse(rawText) {
   }
 }
 
+const improveResultSchema = z.object({
+  headlineSummary: z.any().optional().default('').transform((v) => String(v || '').trim()),
+  rewrittenBullets: z
+    .array(
+      z.object({
+        original: z.any().optional().default('').transform((v) => String(v || '').trim()),
+        improved: z.string().min(1),
+        impactNote: z.any().optional().default('').transform((v) => String(v || '').trim()),
+      })
+    )
+    .min(1),
+  keywordsAdded: z
+    .array(z.any())
+    .optional()
+    .default([])
+    .transform((arr) => arr.slice(0, 10).map((s) => String(s)).filter(Boolean)),
+  formattingTips: z
+    .array(z.any())
+    .optional()
+    .default([])
+    .transform((arr) => arr.slice(0, 6).map((s) => String(s)).filter(Boolean)),
+});
+
+function parseImproveResponse(rawText) {
+  try {
+    if (!rawText || typeof rawText !== 'string') return null;
+
+    const cleaned = rawText
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+
+    let parsed;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch {
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      if (start !== -1 && end > start) {
+        parsed = JSON.parse(cleaned.slice(start, end + 1));
+      } else {
+        return null;
+      }
+    }
+
+    const validated = improveResultSchema.safeParse(parsed);
+    if (!validated.success) return null;
+
+    const data = validated.data;
+    return {
+      headlineSummary: data.headlineSummary,
+      rewrittenBullets: data.rewrittenBullets.slice(0, 8).map((b) => ({
+        original: b.original,
+        improved: b.improved.trim(),
+        impactNote: b.impactNote,
+      })),
+      keywordsAdded: data.keywordsAdded,
+      formattingTips: data.formattingTips,
+    };
+  } catch {
+    return null;
+  }
+}
+
 module.exports = {
   GENERIC_QUESTIONS,
   getFallbackQuestion,
   getFallbackEvaluation,
   parseEvaluationResponse,
   parseAtsResponse,
+  parseImproveResponse,
 };

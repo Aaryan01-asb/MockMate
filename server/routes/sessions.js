@@ -4,10 +4,11 @@ const mongoose = require('mongoose');
 const Session = require('../models/Session');
 const { createSessionSchema } = require('../utils/validate');
 const { buildReport } = require('../services/reportBuilder');
+const { optionalAuth, requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
-router.post('/', async (req, res, next) => {
+router.post('/', optionalAuth, async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ error: 'Database is not connected.' });
@@ -34,6 +35,7 @@ router.post('/', async (req, res, next) => {
 
     const sessionId = crypto.randomUUID();
     await Session.create({
+      userId: req.userId || null,
       sessionId,
       setup: sanitizedSetup,
       turns,
@@ -46,7 +48,7 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-router.get('/:id', async (req, res, next) => {
+router.get('/:id', optionalAuth, async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ error: 'Database is not connected.' });
@@ -58,10 +60,71 @@ router.get('/:id', async (req, res, next) => {
     ).lean();
 
     if (!session) {
-      return res.status(404).json({ error: 'Session not found.' });
+      return res.status(404).json({ error: 'Not found' });
     }
 
-    return res.json(session);
+    if (session.userId && (!req.userId || String(session.userId) !== String(req.userId))) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+
+    const isOwner = Boolean(
+      session.userId && req.userId && String(session.userId) === String(req.userId)
+    );
+    const isGuestSession = !session.userId;
+
+    const { userId, ...publicSession } = session;
+    return res.json({
+      ...publicSession,
+      isGuestSession,
+      isOwner,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/:id/claim', requireAuth, async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ error: 'Database is not connected.' });
+    }
+
+    const session = await Session.findOne({ sessionId: req.params.id });
+    if (!session) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+
+    if (session.userId && String(session.userId) !== String(req.userId)) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+
+    if (!session.userId) {
+      session.userId = req.userId;
+      await session.save();
+    }
+
+    return res.json({ ok: true, claimed: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/:id', requireAuth, async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ error: 'Database is not connected.' });
+    }
+
+    const deleted = await Session.findOneAndDelete({
+      sessionId: req.params.id,
+      userId: req.userId,
+    });
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+
+    return res.json({ ok: true });
   } catch (err) {
     next(err);
   }
